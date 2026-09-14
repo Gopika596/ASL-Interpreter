@@ -1,0 +1,3000 @@
+{
+  "dataset": "MS-ASL",
+  "vocabulary_size": 100,
+  "metadata_dir": "C:\\Users\\ASUS\\Downloads\\MS-ASL\\MS-ASL",
+  "sequence_length": 30,
+  "vocabulary": [
+    {
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO"
+    },
+    {
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE"
+    },
+    {
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER"
+    },
+    {
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT"
+    },
+    {
+      "label": 4,
+      "gloss": "no",
+      "directory": "NO"
+    },
+    {
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY"
+    },
+    {
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE"
+    },
+    {
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE"
+    },
+    {
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT"
+    },
+    {
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF"
+    },
+    {
+      "label": 10,
+      "gloss": "school",
+      "directory": "SCHOOL"
+    },
+    {
+      "label": 11,
+      "gloss": "sister",
+      "directory": "SISTER"
+    },
+    {
+      "label": 12,
+      "gloss": "finish",
+      "directory": "FINISH"
+    },
+    {
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE"
+    },
+    {
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD"
+    },
+    {
+      "label": 15,
+      "gloss": "what",
+      "directory": "WHAT"
+    },
+    {
+      "label": 16,
+      "gloss": "tired",
+      "directory": "TIRED"
+    },
+    {
+      "label": 17,
+      "gloss": "friend",
+      "directory": "FRIEND"
+    },
+    {
+      "label": 18,
+      "gloss": "sit",
+      "directory": "SIT"
+    },
+    {
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER"
+    },
+    {
+      "label": 20,
+      "gloss": "yes",
+      "directory": "YES"
+    },
+    {
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT"
+    },
+    {
+      "label": 22,
+      "gloss": "learn",
+      "directory": "LEARN"
+    },
+    {
+      "label": 23,
+      "gloss": "spring",
+      "directory": "SPRING"
+    },
+    {
+      "label": 24,
+      "gloss": "good",
+      "directory": "GOOD"
+    },
+    {
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH"
+    },
+    {
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN"
+    },
+    {
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD"
+    },
+    {
+      "label": 28,
+      "gloss": "table",
+      "directory": "TABLE"
+    },
+    {
+      "label": 29,
+      "gloss": "need",
+      "directory": "NEED"
+    },
+    {
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE"
+    },
+    {
+      "label": 31,
+      "gloss": "father",
+      "directory": "FATHER"
+    },
+    {
+      "label": 32,
+      "gloss": "milk",
+      "directory": "MILK"
+    },
+    {
+      "label": 33,
+      "gloss": "cousin",
+      "directory": "COUSIN"
+    },
+    {
+      "label": 34,
+      "gloss": "brother",
+      "directory": "BROTHER"
+    },
+    {
+      "label": 35,
+      "gloss": "paper",
+      "directory": "PAPER"
+    },
+    {
+      "label": 36,
+      "gloss": "forget",
+      "directory": "FORGET"
+    },
+    {
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING"
+    },
+    {
+      "label": 38,
+      "gloss": "book",
+      "directory": "BOOK"
+    },
+    {
+      "label": 39,
+      "gloss": "girl",
+      "directory": "GIRL"
+    },
+    {
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE"
+    },
+    {
+      "label": 41,
+      "gloss": "black",
+      "directory": "BLACK"
+    },
+    {
+      "label": 42,
+      "gloss": "boy",
+      "directory": "BOY"
+    },
+    {
+      "label": 43,
+      "gloss": "lost",
+      "directory": "LOST"
+    },
+    {
+      "label": 44,
+      "gloss": "family",
+      "directory": "FAMILY"
+    },
+    {
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING"
+    },
+    {
+      "label": 46,
+      "gloss": "bored",
+      "directory": "BORED"
+    },
+    {
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE"
+    },
+    {
+      "label": 48,
+      "gloss": "water",
+      "directory": "WATER"
+    },
+    {
+      "label": 49,
+      "gloss": "computer",
+      "directory": "COMPUTER"
+    },
+    {
+      "label": 50,
+      "gloss": "help",
+      "directory": "HELP"
+    },
+    {
+      "label": 51,
+      "gloss": "doctor",
+      "directory": "DOCTOR"
+    },
+    {
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW"
+    },
+    {
+      "label": 53,
+      "gloss": "write",
+      "directory": "WRITE"
+    },
+    {
+      "label": 54,
+      "gloss": "hungry",
+      "directory": "HUNGRY"
+    },
+    {
+      "label": 55,
+      "gloss": "but",
+      "directory": "BUT"
+    },
+    {
+      "label": 56,
+      "gloss": "drink",
+      "directory": "DRINK"
+    },
+    {
+      "label": 57,
+      "gloss": "bathroom",
+      "directory": "BATHROOM"
+    },
+    {
+      "label": 58,
+      "gloss": "man",
+      "directory": "MAN"
+    },
+    {
+      "label": 59,
+      "gloss": "how",
+      "directory": "HOW"
+    },
+    {
+      "label": 60,
+      "gloss": "understand",
+      "directory": "UNDERSTAND"
+    },
+    {
+      "label": 61,
+      "gloss": "red",
+      "directory": "RED"
+    },
+    {
+      "label": 62,
+      "gloss": "beautiful",
+      "directory": "BEAUTIFUL"
+    },
+    {
+      "label": 63,
+      "gloss": "sick",
+      "directory": "SICK"
+    },
+    {
+      "label": 64,
+      "gloss": "blue",
+      "directory": "BLUE"
+    },
+    {
+      "label": 65,
+      "gloss": "green",
+      "directory": "GREEN"
+    },
+    {
+      "label": 66,
+      "gloss": "english",
+      "directory": "ENGLISH"
+    },
+    {
+      "label": 67,
+      "gloss": "name",
+      "directory": "NAME"
+    },
+    {
+      "label": 68,
+      "gloss": "you",
+      "directory": "YOU"
+    },
+    {
+      "label": 69,
+      "gloss": "who",
+      "directory": "WHO"
+    },
+    {
+      "label": 70,
+      "gloss": "same",
+      "directory": "SAME"
+    },
+    {
+      "label": 71,
+      "gloss": "nurse",
+      "directory": "NURSE"
+    },
+    {
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY"
+    },
+    {
+      "label": 73,
+      "gloss": "now",
+      "directory": "NOW"
+    },
+    {
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN"
+    },
+    {
+      "label": 75,
+      "gloss": "thanks",
+      "directory": "THANKS"
+    },
+    {
+      "label": 76,
+      "gloss": "hurt",
+      "directory": "HURT"
+    },
+    {
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE"
+    },
+    {
+      "label": 78,
+      "gloss": "grandmother",
+      "directory": "GRANDMOTHER"
+    },
+    {
+      "label": 79,
+      "gloss": "pencil",
+      "directory": "PENCIL"
+    },
+    {
+      "label": 80,
+      "gloss": "walk",
+      "directory": "WALK"
+    },
+    {
+      "label": 81,
+      "gloss": "bad",
+      "directory": "BAD"
+    },
+    {
+      "label": 82,
+      "gloss": "read",
+      "directory": "READ"
+    },
+    {
+      "label": 83,
+      "gloss": "when",
+      "directory": "WHEN"
+    },
+    {
+      "label": 84,
+      "gloss": "dance",
+      "directory": "DANCE"
+    },
+    {
+      "label": 85,
+      "gloss": "play",
+      "directory": "PLAY"
+    },
+    {
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN"
+    },
+    {
+      "label": 87,
+      "gloss": "go",
+      "directory": "GO"
+    },
+    {
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG"
+    },
+    {
+      "label": 89,
+      "gloss": "sorry",
+      "directory": "SORRY"
+    },
+    {
+      "label": 90,
+      "gloss": "work",
+      "directory": "WORK"
+    },
+    {
+      "label": 91,
+      "gloss": "draw",
+      "directory": "DRAW"
+    },
+    {
+      "label": 92,
+      "gloss": "grandfather",
+      "directory": "GRANDFATHER"
+    },
+    {
+      "label": 93,
+      "gloss": "woman",
+      "directory": "WOMAN"
+    },
+    {
+      "label": 94,
+      "gloss": "right",
+      "directory": "RIGHT"
+    },
+    {
+      "label": 95,
+      "gloss": "france",
+      "directory": "FRANCE"
+    },
+    {
+      "label": 96,
+      "gloss": "pink",
+      "directory": "PINK"
+    },
+    {
+      "label": 97,
+      "gloss": "know",
+      "directory": "KNOW"
+    },
+    {
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE"
+    },
+    {
+      "label": 99,
+      "gloss": "night",
+      "directory": "NIGHT"
+    }
+  ],
+  "records": [
+    {
+      "id": "train_000003_c038",
+      "split": "train",
+      "label": 38,
+      "gloss": "book",
+      "directory": "BOOK",
+      "url": "https://www.youtube.com/watch?v=J7tP98oDxqE",
+      "start_time": 0.0,
+      "end_time": 2.64,
+      "signer_id": 0,
+      "source_index": 3
+    },
+    {
+      "id": "train_000005_c010",
+      "split": "train",
+      "label": 10,
+      "gloss": "school",
+      "directory": "SCHOOL",
+      "url": "https://www.youtube.com/watch?v=1AyT77LqJzQ",
+      "start_time": 1.101,
+      "end_time": 3.67,
+      "signer_id": 1,
+      "source_index": 5
+    },
+    {
+      "id": "train_000006_c010",
+      "split": "train",
+      "label": 10,
+      "gloss": "school",
+      "directory": "SCHOOL",
+      "url": "https://www.youtube.com/watch?v=1AyT77LqJzQ",
+      "start_time": 4.671,
+      "end_time": 6.874,
+      "signer_id": 1,
+      "source_index": 6
+    },
+    {
+      "id": "train_000008_c046",
+      "split": "train",
+      "label": 46,
+      "gloss": "bored",
+      "directory": "BORED",
+      "url": "https://www.youtube.com/watch?v=CYx7qm62Zwo",
+      "start_time": 0.0,
+      "end_time": 2.84,
+      "signer_id": 13,
+      "source_index": 8
+    },
+    {
+      "id": "train_000015_c006",
+      "split": "train",
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE",
+      "url": "www.youtube.com/watch?v=7y5Ye-2-ZBs",
+      "start_time": 0.0,
+      "end_time": 1.735,
+      "signer_id": 269,
+      "source_index": 15
+    },
+    {
+      "id": "train_000025_c095",
+      "split": "train",
+      "label": 95,
+      "gloss": "france",
+      "directory": "FRANCE",
+      "url": "https://www.youtube.com/watch?v=iJuIO4n0-VU",
+      "start_time": 0.0,
+      "end_time": 3.64,
+      "signer_id": 2,
+      "source_index": 25
+    },
+    {
+      "id": "train_000031_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 26.015,
+      "end_time": 27.181,
+      "signer_id": 6,
+      "source_index": 31
+    },
+    {
+      "id": "train_000032_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 27.181,
+      "end_time": 29.393,
+      "signer_id": 6,
+      "source_index": 32
+    },
+    {
+      "id": "train_000033_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 31.765,
+      "end_time": 32.851,
+      "signer_id": 6,
+      "source_index": 33
+    },
+    {
+      "id": "train_000034_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 59.268,
+      "end_time": 60.354,
+      "signer_id": 6,
+      "source_index": 34
+    },
+    {
+      "id": "train_000038_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 179.01,
+      "end_time": 182.026,
+      "signer_id": 6,
+      "source_index": 38
+    },
+    {
+      "id": "train_000039_c027",
+      "split": "train",
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 192.882,
+      "end_time": 197.305,
+      "signer_id": 6,
+      "source_index": 39
+    },
+    {
+      "id": "train_000040_c027",
+      "split": "train",
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 199.919,
+      "end_time": 201.447,
+      "signer_id": 6,
+      "source_index": 40
+    },
+    {
+      "id": "train_000044_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 385.765,
+      "end_time": 392.077,
+      "signer_id": 6,
+      "source_index": 44
+    },
+    {
+      "id": "train_000045_c097",
+      "split": "train",
+      "label": 97,
+      "gloss": "know",
+      "directory": "KNOW",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 403.738,
+      "end_time": 406.553,
+      "signer_id": 6,
+      "source_index": 45
+    },
+    {
+      "id": "train_000046_c097",
+      "split": "train",
+      "label": 97,
+      "gloss": "know",
+      "directory": "KNOW",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 407.92,
+      "end_time": 409.126,
+      "signer_id": 6,
+      "source_index": 46
+    },
+    {
+      "id": "train_000047_c029",
+      "split": "train",
+      "label": 29,
+      "gloss": "need",
+      "directory": "NEED",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 433.452,
+      "end_time": 437.071,
+      "signer_id": 6,
+      "source_index": 47
+    },
+    {
+      "id": "train_000048_c059",
+      "split": "train",
+      "label": 59,
+      "gloss": "how",
+      "directory": "HOW",
+      "url": "https://www.youtube.com/watch?v=jQb9NL9_S6U",
+      "start_time": 489.182,
+      "end_time": 496.862,
+      "signer_id": 6,
+      "source_index": 48
+    },
+    {
+      "id": "train_000054_c052",
+      "split": "train",
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW",
+      "url": "https://www.youtube.com/watch?v=0Beq_NIDj2c",
+      "start_time": 0.334,
+      "end_time": 2.002,
+      "signer_id": 1,
+      "source_index": 54
+    },
+    {
+      "id": "train_000055_c052",
+      "split": "train",
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW",
+      "url": "https://www.youtube.com/watch?v=0Beq_NIDj2c",
+      "start_time": 3.003,
+      "end_time": 5.339,
+      "signer_id": 1,
+      "source_index": 55
+    },
+    {
+      "id": "train_000056_c002",
+      "split": "train",
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER",
+      "url": "https://www.youtube.com/watch?v=_HOx2QkkTsg",
+      "start_time": 13.995,
+      "end_time": 15.498,
+      "signer_id": 144,
+      "source_index": 56
+    },
+    {
+      "id": "train_000057_c002",
+      "split": "train",
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER",
+      "url": "https://www.youtube.com/watch?v=_HOx2QkkTsg",
+      "start_time": 15.498,
+      "end_time": 17.034,
+      "signer_id": 144,
+      "source_index": 57
+    },
+    {
+      "id": "train_000058_c009",
+      "split": "train",
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF",
+      "url": "www.youtube.com/watch?v=IgT0jDp56ZM",
+      "start_time": 0.0,
+      "end_time": 3.577,
+      "signer_id": 38,
+      "source_index": 58
+    },
+    {
+      "id": "train_000064_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "www.youtube.com/watch?v=AoQAPgEUIAs",
+      "start_time": 0.0,
+      "end_time": 3.9,
+      "signer_id": 27,
+      "source_index": 64
+    },
+    {
+      "id": "train_000065_c063",
+      "split": "train",
+      "label": 63,
+      "gloss": "sick",
+      "directory": "SICK",
+      "url": "https://www.youtube.com/watch?v=NBqpHJiufXU",
+      "start_time": 0.0,
+      "end_time": 2.603,
+      "signer_id": 0,
+      "source_index": 65
+    },
+    {
+      "id": "train_000069_c019",
+      "split": "train",
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 4.805,
+      "end_time": 6.607,
+      "signer_id": 8,
+      "source_index": 69
+    },
+    {
+      "id": "train_000070_c031",
+      "split": "train",
+      "label": 31,
+      "gloss": "father",
+      "directory": "FATHER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 7.207,
+      "end_time": 9.476,
+      "signer_id": 8,
+      "source_index": 70
+    },
+    {
+      "id": "train_000071_c032",
+      "split": "train",
+      "label": 32,
+      "gloss": "milk",
+      "directory": "MILK",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 10.077,
+      "end_time": 12.312,
+      "signer_id": 8,
+      "source_index": 71
+    },
+    {
+      "id": "train_000072_c003",
+      "split": "train",
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 12.913,
+      "end_time": 15.082,
+      "signer_id": 8,
+      "source_index": 72
+    },
+    {
+      "id": "train_000073_c056",
+      "split": "train",
+      "label": 56,
+      "gloss": "drink",
+      "directory": "DRINK",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 15.682,
+      "end_time": 17.05,
+      "signer_id": 8,
+      "source_index": 73
+    },
+    {
+      "id": "train_000077_c050",
+      "split": "train",
+      "label": 50,
+      "gloss": "help",
+      "directory": "HELP",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 25.826,
+      "end_time": 27.928,
+      "signer_id": 8,
+      "source_index": 77
+    },
+    {
+      "id": "train_000079_c068",
+      "split": "train",
+      "label": 68,
+      "gloss": "you",
+      "directory": "YOU",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 41.408,
+      "end_time": 43.41,
+      "signer_id": 8,
+      "source_index": 79
+    },
+    {
+      "id": "train_000082_c076",
+      "split": "train",
+      "label": 76,
+      "gloss": "hurt",
+      "directory": "HURT",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 52.586,
+      "end_time": 55.022,
+      "signer_id": 8,
+      "source_index": 82
+    },
+    {
+      "id": "train_000083_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 55.622,
+      "end_time": 58.025,
+      "signer_id": 8,
+      "source_index": 83
+    },
+    {
+      "id": "train_000084_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 58.659,
+      "end_time": 60.827,
+      "signer_id": 8,
+      "source_index": 84
+    },
+    {
+      "id": "train_000085_c006",
+      "split": "train",
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 61.428,
+      "end_time": 63.997,
+      "signer_id": 8,
+      "source_index": 85
+    },
+    {
+      "id": "train_000090_c027",
+      "split": "train",
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 79.212,
+      "end_time": 81.148,
+      "signer_id": 8,
+      "source_index": 90
+    },
+    {
+      "id": "train_000091_c054",
+      "split": "train",
+      "label": 54,
+      "gloss": "hungry",
+      "directory": "HUNGRY",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 81.848,
+      "end_time": 84.217,
+      "signer_id": 8,
+      "source_index": 91
+    },
+    {
+      "id": "train_000093_c016",
+      "split": "train",
+      "label": 16,
+      "gloss": "tired",
+      "directory": "TIRED",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 89.923,
+      "end_time": 92.192,
+      "signer_id": 8,
+      "source_index": 93
+    },
+    {
+      "id": "train_000094_c030",
+      "split": "train",
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 92.793,
+      "end_time": 95.062,
+      "signer_id": 8,
+      "source_index": 94
+    },
+    {
+      "id": "train_000095_c038",
+      "split": "train",
+      "label": 38,
+      "gloss": "book",
+      "directory": "BOOK",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 95.696,
+      "end_time": 97.597,
+      "signer_id": 8,
+      "source_index": 95
+    },
+    {
+      "id": "train_000097_c085",
+      "split": "train",
+      "label": 85,
+      "gloss": "play",
+      "directory": "PLAY",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 100.667,
+      "end_time": 103.036,
+      "signer_id": 8,
+      "source_index": 97
+    },
+    {
+      "id": "train_000100_c011",
+      "split": "train",
+      "label": 11,
+      "gloss": "sister",
+      "directory": "SISTER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 109.376,
+      "end_time": 111.211,
+      "signer_id": 8,
+      "source_index": 100
+    },
+    {
+      "id": "train_000101_c034",
+      "split": "train",
+      "label": 34,
+      "gloss": "brother",
+      "directory": "BROTHER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 111.812,
+      "end_time": 114.014,
+      "signer_id": 8,
+      "source_index": 101
+    },
+    {
+      "id": "train_000102_c078",
+      "split": "train",
+      "label": 78,
+      "gloss": "grandmother",
+      "directory": "GRANDMOTHER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 114.648,
+      "end_time": 116.516,
+      "signer_id": 8,
+      "source_index": 102
+    },
+    {
+      "id": "train_000103_c092",
+      "split": "train",
+      "label": 92,
+      "gloss": "grandfather",
+      "directory": "GRANDFATHER",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 117.117,
+      "end_time": 119.453,
+      "signer_id": 8,
+      "source_index": 103
+    },
+    {
+      "id": "train_000106_c033",
+      "split": "train",
+      "label": 33,
+      "gloss": "cousin",
+      "directory": "COUSIN",
+      "url": "https://www.youtube.com/watch?v=htsdwxJ-fTo",
+      "start_time": 126.059,
+      "end_time": 128.295,
+      "signer_id": 8,
+      "source_index": 106
+    },
+    {
+      "id": "train_000113_c064",
+      "split": "train",
+      "label": 64,
+      "gloss": "blue",
+      "directory": "BLUE",
+      "url": "https://www.youtube.com/watch?v=U_nbv5Mq00c",
+      "start_time": 0.0,
+      "end_time": 2.97,
+      "signer_id": 1,
+      "source_index": 113
+    },
+    {
+      "id": "train_000125_c050",
+      "split": "train",
+      "label": 50,
+      "gloss": "help",
+      "directory": "HELP",
+      "url": "www.youtube.com/watch?v=3DbWOEtUigU",
+      "start_time": 0.0,
+      "end_time": 3.4,
+      "signer_id": 27,
+      "source_index": 125
+    },
+    {
+      "id": "train_000128_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "www.youtube.com/watch?v=djZwwts-OiA",
+      "start_time": 0.0,
+      "end_time": 3.577,
+      "signer_id": 38,
+      "source_index": 128
+    },
+    {
+      "id": "train_000134_c066",
+      "split": "train",
+      "label": 66,
+      "gloss": "english",
+      "directory": "ENGLISH",
+      "url": "https://www.youtube.com/watch?v=gI_6r7VCzM4",
+      "start_time": 201.501,
+      "end_time": 203.537,
+      "signer_id": 328,
+      "source_index": 134
+    },
+    {
+      "id": "train_000136_c095",
+      "split": "train",
+      "label": 95,
+      "gloss": "france",
+      "directory": "FRANCE",
+      "url": "https://www.youtube.com/watch?v=gI_6r7VCzM4",
+      "start_time": 215.816,
+      "end_time": 218.151,
+      "signer_id": 328,
+      "source_index": 136
+    },
+    {
+      "id": "train_000141_c036",
+      "split": "train",
+      "label": 36,
+      "gloss": "forget",
+      "directory": "FORGET",
+      "url": "https://www.youtube.com/watch?v=gI_6r7VCzM4",
+      "start_time": 265.899,
+      "end_time": 268.101,
+      "signer_id": 328,
+      "source_index": 141
+    },
+    {
+      "id": "train_000145_c025",
+      "split": "train",
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH",
+      "url": "https://www.youtube.com/watch?v=jsF87QSfxpg",
+      "start_time": 0.69,
+      "end_time": 2.759,
+      "signer_id": 435,
+      "source_index": 145
+    },
+    {
+      "id": "train_000153_c074",
+      "split": "train",
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN",
+      "url": "https://www.youtube.com/watch?v=b_ugQdfY424",
+      "start_time": 0.345,
+      "end_time": 2.414,
+      "signer_id": 436,
+      "source_index": 153
+    },
+    {
+      "id": "train_000163_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=bCVQXygujmo",
+      "start_time": 0.0,
+      "end_time": 4.12,
+      "signer_id": 2,
+      "source_index": 163
+    },
+    {
+      "id": "train_000167_c090",
+      "split": "train",
+      "label": 90,
+      "gloss": "work",
+      "directory": "WORK",
+      "url": "https://www.youtube.com/watch?v=7cElz9Qy2bk",
+      "start_time": 0.0,
+      "end_time": 2.633,
+      "signer_id": 0,
+      "source_index": 167
+    },
+    {
+      "id": "train_000170_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 29.84,
+      "end_time": 32.64,
+      "signer_id": 12,
+      "source_index": 170
+    },
+    {
+      "id": "train_000171_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 33.84,
+      "end_time": 37.12,
+      "signer_id": 12,
+      "source_index": 171
+    },
+    {
+      "id": "train_000178_c041",
+      "split": "train",
+      "label": 41,
+      "gloss": "black",
+      "directory": "BLACK",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 113.84,
+      "end_time": 117.48,
+      "signer_id": 12,
+      "source_index": 178
+    },
+    {
+      "id": "train_000179_c041",
+      "split": "train",
+      "label": 41,
+      "gloss": "black",
+      "directory": "BLACK",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 117.48,
+      "end_time": 122.12,
+      "signer_id": 12,
+      "source_index": 179
+    },
+    {
+      "id": "train_000180_c064",
+      "split": "train",
+      "label": 64,
+      "gloss": "blue",
+      "directory": "BLUE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 122.4,
+      "end_time": 126.88,
+      "signer_id": 12,
+      "source_index": 180
+    },
+    {
+      "id": "train_000181_c064",
+      "split": "train",
+      "label": 64,
+      "gloss": "blue",
+      "directory": "BLUE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 126.88,
+      "end_time": 130.88,
+      "signer_id": 12,
+      "source_index": 181
+    },
+    {
+      "id": "train_000182_c074",
+      "split": "train",
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 150.96,
+      "end_time": 154.36,
+      "signer_id": 12,
+      "source_index": 182
+    },
+    {
+      "id": "train_000183_c074",
+      "split": "train",
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 154.36,
+      "end_time": 158.68,
+      "signer_id": 12,
+      "source_index": 183
+    },
+    {
+      "id": "train_000207_c065",
+      "split": "train",
+      "label": 65,
+      "gloss": "green",
+      "directory": "GREEN",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 386.04,
+      "end_time": 389.96,
+      "signer_id": 12,
+      "source_index": 207
+    },
+    {
+      "id": "train_000208_c065",
+      "split": "train",
+      "label": 65,
+      "gloss": "green",
+      "directory": "GREEN",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 389.96,
+      "end_time": 393.72,
+      "signer_id": 12,
+      "source_index": 208
+    },
+    {
+      "id": "train_000216_c077",
+      "split": "train",
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 425.92,
+      "end_time": 428.68,
+      "signer_id": 12,
+      "source_index": 216
+    },
+    {
+      "id": "train_000217_c077",
+      "split": "train",
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 428.68,
+      "end_time": 431.52,
+      "signer_id": 12,
+      "source_index": 217
+    },
+    {
+      "id": "train_000218_c077",
+      "split": "train",
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 432.36,
+      "end_time": 435.16,
+      "signer_id": 12,
+      "source_index": 218
+    },
+    {
+      "id": "train_000219_c077",
+      "split": "train",
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 435.16,
+      "end_time": 438.0,
+      "signer_id": 12,
+      "source_index": 219
+    },
+    {
+      "id": "train_000249_c007",
+      "split": "train",
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 719.2,
+      "end_time": 723.52,
+      "signer_id": 12,
+      "source_index": 249
+    },
+    {
+      "id": "train_000250_c007",
+      "split": "train",
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 723.52,
+      "end_time": 727.8,
+      "signer_id": 12,
+      "source_index": 250
+    },
+    {
+      "id": "train_000254_c096",
+      "split": "train",
+      "label": 96,
+      "gloss": "pink",
+      "directory": "PINK",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 772.84,
+      "end_time": 780.68,
+      "signer_id": 12,
+      "source_index": 254
+    },
+    {
+      "id": "train_000259_c061",
+      "split": "train",
+      "label": 61,
+      "gloss": "red",
+      "directory": "RED",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 813.8,
+      "end_time": 816.64,
+      "signer_id": 12,
+      "source_index": 259
+    },
+    {
+      "id": "train_000260_c061",
+      "split": "train",
+      "label": 61,
+      "gloss": "red",
+      "directory": "RED",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 816.64,
+      "end_time": 821.52,
+      "signer_id": 12,
+      "source_index": 260
+    },
+    {
+      "id": "train_000266_c023",
+      "split": "train",
+      "label": 23,
+      "gloss": "spring",
+      "directory": "SPRING",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 879.56,
+      "end_time": 886.08,
+      "signer_id": 12,
+      "source_index": 266
+    },
+    {
+      "id": "train_000287_c013",
+      "split": "train",
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 1112.96,
+      "end_time": 1118.04,
+      "signer_id": 12,
+      "source_index": 287
+    },
+    {
+      "id": "train_000288_c013",
+      "split": "train",
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 1118.04,
+      "end_time": 1121.88,
+      "signer_id": 12,
+      "source_index": 288
+    },
+    {
+      "id": "train_000293_c052",
+      "split": "train",
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 1150.72,
+      "end_time": 1154.0,
+      "signer_id": 12,
+      "source_index": 293
+    },
+    {
+      "id": "train_000294_c052",
+      "split": "train",
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW",
+      "url": "https://www.youtube.com/watch?v=K8c-np9zNT8",
+      "start_time": 1154.0,
+      "end_time": 1158.36,
+      "signer_id": 12,
+      "source_index": 294
+    },
+    {
+      "id": "train_000305_c074",
+      "split": "train",
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN",
+      "url": "https://www.youtube.com/watch?v=gxAvUS0nckQ",
+      "start_time": 0.0,
+      "end_time": 2.5,
+      "signer_id": 0,
+      "source_index": 305
+    },
+    {
+      "id": "train_000307_c013",
+      "split": "train",
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE",
+      "url": "www.youtube.com/watch?v=0FYsztUQnUM",
+      "start_time": 0.0,
+      "end_time": 2.769,
+      "signer_id": 134,
+      "source_index": 307
+    },
+    {
+      "id": "train_000308_c013",
+      "split": "train",
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE",
+      "url": "www.youtube.com/watch?v=v8h6mw4zGys",
+      "start_time": 0.0,
+      "end_time": 3.103,
+      "signer_id": 0,
+      "source_index": 308
+    },
+    {
+      "id": "train_000314_c070",
+      "split": "train",
+      "label": 70,
+      "gloss": "same",
+      "directory": "SAME",
+      "url": "https://www.youtube.com/watch?v=OwtSP1QozuE",
+      "start_time": 0.0,
+      "end_time": 1.968,
+      "signer_id": 0,
+      "source_index": 314
+    },
+    {
+      "id": "train_000317_c084",
+      "split": "train",
+      "label": 84,
+      "gloss": "dance",
+      "directory": "DANCE",
+      "url": "www.youtube.com/watch?v=g67ZXnEx9Z4",
+      "start_time": 0.0,
+      "end_time": 2.502,
+      "signer_id": 110,
+      "source_index": 317
+    },
+    {
+      "id": "train_000319_c066",
+      "split": "train",
+      "label": 66,
+      "gloss": "english",
+      "directory": "ENGLISH",
+      "url": "https://www.youtube.com/watch?v=JOnDSH4N-9E",
+      "start_time": 0.0,
+      "end_time": 5.12,
+      "signer_id": 14,
+      "source_index": 319
+    },
+    {
+      "id": "train_000321_c014",
+      "split": "train",
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD",
+      "url": "www.youtube.com/watch?v=bNu8NnzOU-g",
+      "start_time": 0.0,
+      "end_time": 3.203,
+      "signer_id": 27,
+      "source_index": 321
+    },
+    {
+      "id": "train_000327_c014",
+      "split": "train",
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD",
+      "url": "https://www.youtube.com/watch?v=qw9KjK2s_DM",
+      "start_time": 19.8,
+      "end_time": 23.4,
+      "signer_id": 94,
+      "source_index": 327
+    },
+    {
+      "id": "train_000339_c019",
+      "split": "train",
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER",
+      "url": "https://www.youtube.com/watch?v=hETKGwYtD4o",
+      "start_time": 0.868,
+      "end_time": 3.737,
+      "signer_id": 1,
+      "source_index": 339
+    },
+    {
+      "id": "train_000340_c019",
+      "split": "train",
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER",
+      "url": "https://www.youtube.com/watch?v=hETKGwYtD4o",
+      "start_time": 4.771,
+      "end_time": 7.608,
+      "signer_id": 1,
+      "source_index": 340
+    },
+    {
+      "id": "train_000343_c046",
+      "split": "train",
+      "label": 46,
+      "gloss": "bored",
+      "directory": "BORED",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 7.608,
+      "end_time": 9.977,
+      "signer_id": 124,
+      "source_index": 343
+    },
+    {
+      "id": "train_000344_c046",
+      "split": "train",
+      "label": 46,
+      "gloss": "bored",
+      "directory": "BORED",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 10.11,
+      "end_time": 13.08,
+      "signer_id": 124,
+      "source_index": 344
+    },
+    {
+      "id": "train_000349_c097",
+      "split": "train",
+      "label": 97,
+      "gloss": "know",
+      "directory": "KNOW",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 75.042,
+      "end_time": 79.313,
+      "signer_id": 124,
+      "source_index": 349
+    },
+    {
+      "id": "train_000350_c006",
+      "split": "train",
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 80.18,
+      "end_time": 84.651,
+      "signer_id": 124,
+      "source_index": 350
+    },
+    {
+      "id": "train_000353_c027",
+      "split": "train",
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 97.364,
+      "end_time": 100.567,
+      "signer_id": 124,
+      "source_index": 353
+    },
+    {
+      "id": "train_000354_c027",
+      "split": "train",
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 100.701,
+      "end_time": 102.503,
+      "signer_id": 124,
+      "source_index": 354
+    },
+    {
+      "id": "train_000356_c063",
+      "split": "train",
+      "label": 63,
+      "gloss": "sick",
+      "directory": "SICK",
+      "url": "https://www.youtube.com/watch?v=c2W6TVd_xh4",
+      "start_time": 110.344,
+      "end_time": 116.75,
+      "signer_id": 124,
+      "source_index": 356
+    },
+    {
+      "id": "train_000375_c014",
+      "split": "train",
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD",
+      "url": "https://www.youtube.com/watch?v=E3ILIbZqcKY",
+      "start_time": 110.811,
+      "end_time": 113.78,
+      "signer_id": 18,
+      "source_index": 375
+    },
+    {
+      "id": "train_000378_c025",
+      "split": "train",
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH",
+      "url": "https://www.youtube.com/watch?v=E3ILIbZqcKY",
+      "start_time": 123.09,
+      "end_time": 126.059,
+      "signer_id": 18,
+      "source_index": 378
+    },
+    {
+      "id": "train_000386_c082",
+      "split": "train",
+      "label": 82,
+      "gloss": "read",
+      "directory": "READ",
+      "url": "https://www.youtube.com/watch?v=E3ILIbZqcKY",
+      "start_time": 207.074,
+      "end_time": 210.01,
+      "signer_id": 18,
+      "source_index": 386
+    },
+    {
+      "id": "train_000393_c084",
+      "split": "train",
+      "label": 84,
+      "gloss": "dance",
+      "directory": "DANCE",
+      "url": "https://www.youtube.com/watch?v=E3ILIbZqcKY",
+      "start_time": 271.438,
+      "end_time": 274.407,
+      "signer_id": 18,
+      "source_index": 393
+    },
+    {
+      "id": "train_000404_c043",
+      "split": "train",
+      "label": 43,
+      "gloss": "lost",
+      "directory": "LOST",
+      "url": "https://www.youtube.com/watch?v=PJTZ2WhwAjI",
+      "start_time": 0.0,
+      "end_time": 2.569,
+      "signer_id": 0,
+      "source_index": 404
+    },
+    {
+      "id": "train_000406_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=KCBm23SrUe4",
+      "start_time": 13.3,
+      "end_time": 16.833,
+      "signer_id": 22,
+      "source_index": 406
+    },
+    {
+      "id": "train_000437_c019",
+      "split": "train",
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER",
+      "url": "https://www.youtube.com/watch?v=ktnsWSvF4uw",
+      "start_time": 0.0,
+      "end_time": 1.4,
+      "signer_id": 0,
+      "source_index": 437
+    },
+    {
+      "id": "train_000438_c088",
+      "split": "train",
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG",
+      "url": "www.youtube.com/watch?v=knQUZvK_ceg",
+      "start_time": 0.0,
+      "end_time": 3.57,
+      "signer_id": 27,
+      "source_index": 438
+    },
+    {
+      "id": "train_000439_c089",
+      "split": "train",
+      "label": 89,
+      "gloss": "sorry",
+      "directory": "SORRY",
+      "url": "www.youtube.com/watch?v=zCUZOnKoKWQ",
+      "start_time": 0.0,
+      "end_time": 4.271,
+      "signer_id": 27,
+      "source_index": 439
+    },
+    {
+      "id": "train_000442_c013",
+      "split": "train",
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE",
+      "url": "https://www.youtube.com/watch?v=uLjkLwFvFtw",
+      "start_time": 0.0,
+      "end_time": 2.2,
+      "signer_id": 0,
+      "source_index": 442
+    },
+    {
+      "id": "train_000453_c035",
+      "split": "train",
+      "label": 35,
+      "gloss": "paper",
+      "directory": "PAPER",
+      "url": "www.youtube.com/watch?v=Zg7-DM25KIM",
+      "start_time": 0.0,
+      "end_time": 2.803,
+      "signer_id": 0,
+      "source_index": 453
+    },
+    {
+      "id": "train_000455_c039",
+      "split": "train",
+      "label": 39,
+      "gloss": "girl",
+      "directory": "GIRL",
+      "url": "www.youtube.com/watch?v=au4SAlovob8",
+      "start_time": 0.0,
+      "end_time": 2.085,
+      "signer_id": 181,
+      "source_index": 455
+    },
+    {
+      "id": "train_000456_c060",
+      "split": "train",
+      "label": 60,
+      "gloss": "understand",
+      "directory": "UNDERSTAND",
+      "url": "https://www.youtube.com/watch?v=TFs0FDWoiSg",
+      "start_time": 0.0,
+      "end_time": 6.36,
+      "signer_id": 14,
+      "source_index": 456
+    },
+    {
+      "id": "train_000466_c068",
+      "split": "train",
+      "label": 68,
+      "gloss": "you",
+      "directory": "YOU",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 26.894,
+      "end_time": 29.229,
+      "signer_id": 400,
+      "source_index": 466
+    },
+    {
+      "id": "train_000474_c015",
+      "split": "train",
+      "label": 15,
+      "gloss": "what",
+      "directory": "WHAT",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 62.429,
+      "end_time": 64.531,
+      "signer_id": 400,
+      "source_index": 474
+    },
+    {
+      "id": "train_000475_c015",
+      "split": "train",
+      "label": 15,
+      "gloss": "what",
+      "directory": "WHAT",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 67.167,
+      "end_time": 67.968,
+      "signer_id": 400,
+      "source_index": 475
+    },
+    {
+      "id": "train_000477_c069",
+      "split": "train",
+      "label": 69,
+      "gloss": "who",
+      "directory": "WHO",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 75.108,
+      "end_time": 78.578,
+      "signer_id": 400,
+      "source_index": 477
+    },
+    {
+      "id": "train_000478_c030",
+      "split": "train",
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 79.312,
+      "end_time": 81.748,
+      "signer_id": 400,
+      "source_index": 478
+    },
+    {
+      "id": "train_000479_c030",
+      "split": "train",
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 82.683,
+      "end_time": 87.521,
+      "signer_id": 400,
+      "source_index": 479
+    },
+    {
+      "id": "train_000484_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 135.635,
+      "end_time": 137.103,
+      "signer_id": 400,
+      "source_index": 484
+    },
+    {
+      "id": "train_000485_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 137.504,
+      "end_time": 138.205,
+      "signer_id": 400,
+      "source_index": 485
+    },
+    {
+      "id": "train_000486_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 140.273,
+      "end_time": 141.641,
+      "signer_id": 400,
+      "source_index": 486
+    },
+    {
+      "id": "train_000487_c098",
+      "split": "train",
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 141.608,
+      "end_time": 142.542,
+      "signer_id": 400,
+      "source_index": 487
+    },
+    {
+      "id": "train_000488_c077",
+      "split": "train",
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 145.011,
+      "end_time": 148.248,
+      "signer_id": 400,
+      "source_index": 488
+    },
+    {
+      "id": "train_000498_c012",
+      "split": "train",
+      "label": 12,
+      "gloss": "finish",
+      "directory": "FINISH",
+      "url": "https://www.youtube.com/watch?v=7xQE2N0z7gM",
+      "start_time": 0.0,
+      "end_time": 2.769,
+      "signer_id": 0,
+      "source_index": 498
+    },
+    {
+      "id": "train_000499_c003",
+      "split": "train",
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT",
+      "url": "https://www.youtube.com/watch?v=DGFSZB6BLLc",
+      "start_time": 0.0,
+      "end_time": 2.48,
+      "signer_id": 152,
+      "source_index": 499
+    },
+    {
+      "id": "train_000500_c000",
+      "split": "train",
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 24.858,
+      "end_time": 27.928,
+      "signer_id": 30,
+      "source_index": 500
+    },
+    {
+      "id": "train_000501_c009",
+      "split": "train",
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 30.998,
+      "end_time": 34.568,
+      "signer_id": 30,
+      "source_index": 501
+    },
+    {
+      "id": "train_000503_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 44.111,
+      "end_time": 48.215,
+      "signer_id": 30,
+      "source_index": 503
+    },
+    {
+      "id": "train_000504_c020",
+      "split": "train",
+      "label": 20,
+      "gloss": "yes",
+      "directory": "YES",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 50.884,
+      "end_time": 54.788,
+      "signer_id": 30,
+      "source_index": 504
+    },
+    {
+      "id": "train_000505_c004",
+      "split": "train",
+      "label": 4,
+      "gloss": "no",
+      "directory": "NO",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 57.124,
+      "end_time": 60.727,
+      "signer_id": 30,
+      "source_index": 505
+    },
+    {
+      "id": "train_000507_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 102.736,
+      "end_time": 107.207,
+      "signer_id": 30,
+      "source_index": 507
+    },
+    {
+      "id": "train_000508_c060",
+      "split": "train",
+      "label": 60,
+      "gloss": "understand",
+      "directory": "UNDERSTAND",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 119.887,
+      "end_time": 123.023,
+      "signer_id": 30,
+      "source_index": 508
+    },
+    {
+      "id": "train_000509_c089",
+      "split": "train",
+      "label": 89,
+      "gloss": "sorry",
+      "directory": "SORRY",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 134.468,
+      "end_time": 139.773,
+      "signer_id": 30,
+      "source_index": 509
+    },
+    {
+      "id": "train_000510_c040",
+      "split": "train",
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 142.509,
+      "end_time": 146.847,
+      "signer_id": 30,
+      "source_index": 510
+    },
+    {
+      "id": "train_000511_c075",
+      "split": "train",
+      "label": 75,
+      "gloss": "thanks",
+      "directory": "THANKS",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 149.516,
+      "end_time": 152.519,
+      "signer_id": 30,
+      "source_index": 511
+    },
+    {
+      "id": "train_000515_c048",
+      "split": "train",
+      "label": 48,
+      "gloss": "water",
+      "directory": "WATER",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 212.246,
+      "end_time": 217.217,
+      "signer_id": 30,
+      "source_index": 515
+    },
+    {
+      "id": "train_000524_c088",
+      "split": "train",
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 254.455,
+      "end_time": 255.422,
+      "signer_id": 30,
+      "source_index": 524
+    },
+    {
+      "id": "train_000525_c088",
+      "split": "train",
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 255.422,
+      "end_time": 256.957,
+      "signer_id": 30,
+      "source_index": 525
+    },
+    {
+      "id": "train_000526_c088",
+      "split": "train",
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 258.692,
+      "end_time": 259.927,
+      "signer_id": 30,
+      "source_index": 526
+    },
+    {
+      "id": "train_000527_c088",
+      "split": "train",
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 259.927,
+      "end_time": 261.395,
+      "signer_id": 30,
+      "source_index": 527
+    },
+    {
+      "id": "train_000531_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=aE_nEWcmeEk",
+      "start_time": 0.934,
+      "end_time": 3.303,
+      "signer_id": 1,
+      "source_index": 531
+    },
+    {
+      "id": "train_000532_c072",
+      "split": "train",
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY",
+      "url": "https://www.youtube.com/watch?v=aE_nEWcmeEk",
+      "start_time": 4.171,
+      "end_time": 6.607,
+      "signer_id": 1,
+      "source_index": 532
+    },
+    {
+      "id": "train_000536_c023",
+      "split": "train",
+      "label": 23,
+      "gloss": "spring",
+      "directory": "SPRING",
+      "url": "https://www.youtube.com/watch?v=tJ2SbVaNdCo",
+      "start_time": 37.905,
+      "end_time": 42.876,
+      "signer_id": 32,
+      "source_index": 536
+    },
+    {
+      "id": "train_000565_c037",
+      "split": "train",
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING",
+      "url": "https://www.youtube.com/watch?v=tJ2SbVaNdCo",
+      "start_time": 284.284,
+      "end_time": 289.256,
+      "signer_id": 32,
+      "source_index": 565
+    },
+    {
+      "id": "train_000570_c043",
+      "split": "train",
+      "label": 43,
+      "gloss": "lost",
+      "directory": "LOST",
+      "url": "https://www.youtube.com/watch?v=tJ2SbVaNdCo",
+      "start_time": 308.508,
+      "end_time": 313.48,
+      "signer_id": 32,
+      "source_index": 570
+    },
+    {
+      "id": "train_000602_c021",
+      "split": "train",
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT",
+      "url": "https://www.youtube.com/watch?v=Rajw-g-59j4",
+      "start_time": 0.167,
+      "end_time": 2.135,
+      "signer_id": 36,
+      "source_index": 602
+    },
+    {
+      "id": "train_000603_c021",
+      "split": "train",
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT",
+      "url": "https://www.youtube.com/watch?v=Rajw-g-59j4",
+      "start_time": 2.135,
+      "end_time": 5.906,
+      "signer_id": 36,
+      "source_index": 603
+    },
+    {
+      "id": "train_000604_c021",
+      "split": "train",
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT",
+      "url": "https://www.youtube.com/watch?v=Rajw-g-59j4",
+      "start_time": 5.906,
+      "end_time": 8.208,
+      "signer_id": 36,
+      "source_index": 604
+    },
+    {
+      "id": "train_000605_c021",
+      "split": "train",
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT",
+      "url": "https://www.youtube.com/watch?v=Rajw-g-59j4",
+      "start_time": 9.276,
+      "end_time": 11.445,
+      "signer_id": 36,
+      "source_index": 605
+    },
+    {
+      "id": "train_000606_c070",
+      "split": "train",
+      "label": 70,
+      "gloss": "same",
+      "directory": "SAME",
+      "url": "https://www.youtube.com/watch?v=UgIh0tLKbZ0",
+      "start_time": 0.0,
+      "end_time": 2.76,
+      "signer_id": 0,
+      "source_index": 606
+    },
+    {
+      "id": "train_000609_c049",
+      "split": "train",
+      "label": 49,
+      "gloss": "computer",
+      "directory": "COMPUTER",
+      "url": "https://www.youtube.com/watch?v=7XgQrNMGmYk",
+      "start_time": 1.068,
+      "end_time": 3.737,
+      "signer_id": 1,
+      "source_index": 609
+    },
+    {
+      "id": "train_000610_c049",
+      "split": "train",
+      "label": 49,
+      "gloss": "computer",
+      "directory": "COMPUTER",
+      "url": "https://www.youtube.com/watch?v=7XgQrNMGmYk",
+      "start_time": 4.404,
+      "end_time": 7.574,
+      "signer_id": 1,
+      "source_index": 610
+    },
+    {
+      "id": "train_000612_c086",
+      "split": "train",
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN",
+      "url": "https://www.youtube.com/watch?v=yITxChoG9hU",
+      "start_time": 0.0,
+      "end_time": 2.333,
+      "signer_id": 62,
+      "source_index": 612
+    },
+    {
+      "id": "train_000613_c085",
+      "split": "train",
+      "label": 85,
+      "gloss": "play",
+      "directory": "PLAY",
+      "url": "https://www.youtube.com/watch?v=iZZwtHUXBSY",
+      "start_time": 0.0,
+      "end_time": 2.002,
+      "signer_id": 0,
+      "source_index": 613
+    },
+    {
+      "id": "train_000618_c096",
+      "split": "train",
+      "label": 96,
+      "gloss": "pink",
+      "directory": "PINK",
+      "url": "https://www.youtube.com/watch?v=vdOb9UPzfOw",
+      "start_time": 0.467,
+      "end_time": 2.97,
+      "signer_id": 109,
+      "source_index": 618
+    },
+    {
+      "id": "train_000641_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "https://www.youtube.com/watch?v=XlydB3y9Uec",
+      "start_time": 98.999,
+      "end_time": 101.935,
+      "signer_id": 124,
+      "source_index": 641
+    },
+    {
+      "id": "train_000642_c057",
+      "split": "train",
+      "label": 57,
+      "gloss": "bathroom",
+      "directory": "BATHROOM",
+      "url": "https://www.youtube.com/watch?v=2xdhyJEgXdI",
+      "start_time": 0.0,
+      "end_time": 2.502,
+      "signer_id": 0,
+      "source_index": 642
+    },
+    {
+      "id": "train_000649_c084",
+      "split": "train",
+      "label": 84,
+      "gloss": "dance",
+      "directory": "DANCE",
+      "url": "https://www.youtube.com/watch?v=IRa2wGdUm1A",
+      "start_time": 185.233,
+      "end_time": 186.033,
+      "signer_id": 41,
+      "source_index": 649
+    },
+    {
+      "id": "train_000652_c000",
+      "split": "train",
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 8.342,
+      "end_time": 9.243,
+      "signer_id": 43,
+      "source_index": 652
+    },
+    {
+      "id": "train_000653_c000",
+      "split": "train",
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 9.343,
+      "end_time": 12.079,
+      "signer_id": 43,
+      "source_index": 653
+    },
+    {
+      "id": "train_000654_c000",
+      "split": "train",
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 12.212,
+      "end_time": 13.78,
+      "signer_id": 43,
+      "source_index": 654
+    },
+    {
+      "id": "train_000662_c040",
+      "split": "train",
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 70.404,
+      "end_time": 71.505,
+      "signer_id": 43,
+      "source_index": 662
+    },
+    {
+      "id": "train_000663_c040",
+      "split": "train",
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 72.039,
+      "end_time": 73.24,
+      "signer_id": 43,
+      "source_index": 663
+    },
+    {
+      "id": "train_000664_c040",
+      "split": "train",
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 73.173,
+      "end_time": 74.908,
+      "signer_id": 43,
+      "source_index": 664
+    },
+    {
+      "id": "train_000665_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 82.549,
+      "end_time": 83.65,
+      "signer_id": 43,
+      "source_index": 665
+    },
+    {
+      "id": "train_000666_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 83.717,
+      "end_time": 84.818,
+      "signer_id": 43,
+      "source_index": 666
+    },
+    {
+      "id": "train_000667_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 85.452,
+      "end_time": 87.988,
+      "signer_id": 43,
+      "source_index": 667
+    },
+    {
+      "id": "train_000668_c005",
+      "split": "train",
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 86.787,
+      "end_time": 87.654,
+      "signer_id": 43,
+      "source_index": 668
+    },
+    {
+      "id": "train_000669_c037",
+      "split": "train",
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 88.221,
+      "end_time": 89.389,
+      "signer_id": 43,
+      "source_index": 669
+    },
+    {
+      "id": "train_000670_c037",
+      "split": "train",
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 90.757,
+      "end_time": 91.792,
+      "signer_id": 43,
+      "source_index": 670
+    },
+    {
+      "id": "train_000671_c037",
+      "split": "train",
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 92.926,
+      "end_time": 94.227,
+      "signer_id": 43,
+      "source_index": 671
+    },
+    {
+      "id": "train_000675_c016",
+      "split": "train",
+      "label": 16,
+      "gloss": "tired",
+      "directory": "TIRED",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 113.413,
+      "end_time": 119.82,
+      "signer_id": 43,
+      "source_index": 675
+    },
+    {
+      "id": "train_000691_c067",
+      "split": "train",
+      "label": 67,
+      "gloss": "name",
+      "directory": "NAME",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 244.578,
+      "end_time": 250.751,
+      "signer_id": 43,
+      "source_index": 691
+    },
+    {
+      "id": "train_000697_c009",
+      "split": "train",
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 330.964,
+      "end_time": 337.17,
+      "signer_id": 43,
+      "source_index": 697
+    },
+    {
+      "id": "train_000698_c017",
+      "split": "train",
+      "label": 17,
+      "gloss": "friend",
+      "directory": "FRIEND",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 337.771,
+      "end_time": 343.109,
+      "signer_id": 43,
+      "source_index": 698
+    },
+    {
+      "id": "train_000700_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 351.251,
+      "end_time": 352.652,
+      "signer_id": 43,
+      "source_index": 700
+    },
+    {
+      "id": "train_000701_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 353.32,
+      "end_time": 354.12,
+      "signer_id": 43,
+      "source_index": 701
+    },
+    {
+      "id": "train_000702_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 354.654,
+      "end_time": 355.522,
+      "signer_id": 43,
+      "source_index": 702
+    },
+    {
+      "id": "train_000703_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 355.655,
+      "end_time": 357.123,
+      "signer_id": 43,
+      "source_index": 703
+    },
+    {
+      "id": "train_000704_c045",
+      "split": "train",
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 356.089,
+      "end_time": 358.024,
+      "signer_id": 43,
+      "source_index": 704
+    },
+    {
+      "id": "train_000708_c001",
+      "split": "train",
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 377.477,
+      "end_time": 378.411,
+      "signer_id": 43,
+      "source_index": 708
+    },
+    {
+      "id": "train_000709_c001",
+      "split": "train",
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 379.012,
+      "end_time": 380.947,
+      "signer_id": 43,
+      "source_index": 709
+    },
+    {
+      "id": "train_000710_c001",
+      "split": "train",
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 381.681,
+      "end_time": 384.684,
+      "signer_id": 43,
+      "source_index": 710
+    },
+    {
+      "id": "train_000711_c001",
+      "split": "train",
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 381.848,
+      "end_time": 384.684,
+      "signer_id": 43,
+      "source_index": 711
+    },
+    {
+      "id": "train_000712_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 394.294,
+      "end_time": 396.263,
+      "signer_id": 43,
+      "source_index": 712
+    },
+    {
+      "id": "train_000713_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 397.297,
+      "end_time": 400.333,
+      "signer_id": 43,
+      "source_index": 713
+    },
+    {
+      "id": "train_000714_c057",
+      "split": "train",
+      "label": 57,
+      "gloss": "bathroom",
+      "directory": "BATHROOM",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 437.37,
+      "end_time": 439.706,
+      "signer_id": 43,
+      "source_index": 714
+    },
+    {
+      "id": "train_000715_c057",
+      "split": "train",
+      "label": 57,
+      "gloss": "bathroom",
+      "directory": "BATHROOM",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 440.674,
+      "end_time": 443.576,
+      "signer_id": 43,
+      "source_index": 715
+    },
+    {
+      "id": "train_000716_c022",
+      "split": "train",
+      "label": 22,
+      "gloss": "learn",
+      "directory": "LEARN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 451.952,
+      "end_time": 454.587,
+      "signer_id": 43,
+      "source_index": 716
+    },
+    {
+      "id": "train_000717_c022",
+      "split": "train",
+      "label": 22,
+      "gloss": "learn",
+      "directory": "LEARN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 455.021,
+      "end_time": 458.091,
+      "signer_id": 43,
+      "source_index": 717
+    },
+    {
+      "id": "train_000718_c047",
+      "split": "train",
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 465.765,
+      "end_time": 468.802,
+      "signer_id": 43,
+      "source_index": 718
+    },
+    {
+      "id": "train_000719_c047",
+      "split": "train",
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 466.499,
+      "end_time": 467.667,
+      "signer_id": 43,
+      "source_index": 719
+    },
+    {
+      "id": "train_000720_c047",
+      "split": "train",
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 468.835,
+      "end_time": 470.971,
+      "signer_id": 43,
+      "source_index": 720
+    },
+    {
+      "id": "train_000721_c047",
+      "split": "train",
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 471.137,
+      "end_time": 472.739,
+      "signer_id": 43,
+      "source_index": 721
+    },
+    {
+      "id": "train_000722_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 473.373,
+      "end_time": 475.709,
+      "signer_id": 43,
+      "source_index": 722
+    },
+    {
+      "id": "train_000723_c026",
+      "split": "train",
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 475.942,
+      "end_time": 479.612,
+      "signer_id": 43,
+      "source_index": 723
+    },
+    {
+      "id": "train_000724_c086",
+      "split": "train",
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 480.246,
+      "end_time": 483.516,
+      "signer_id": 43,
+      "source_index": 724
+    },
+    {
+      "id": "train_000725_c086",
+      "split": "train",
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 480.88,
+      "end_time": 483.416,
+      "signer_id": 43,
+      "source_index": 725
+    },
+    {
+      "id": "train_000726_c086",
+      "split": "train",
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 483.883,
+      "end_time": 485.085,
+      "signer_id": 43,
+      "source_index": 726
+    },
+    {
+      "id": "train_000729_c075",
+      "split": "train",
+      "label": 75,
+      "gloss": "thanks",
+      "directory": "THANKS",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 497.33,
+      "end_time": 503.002,
+      "signer_id": 43,
+      "source_index": 729
+    },
+    {
+      "id": "train_000730_c020",
+      "split": "train",
+      "label": 20,
+      "gloss": "yes",
+      "directory": "YES",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 503.636,
+      "end_time": 506.039,
+      "signer_id": 43,
+      "source_index": 730
+    }
+  ],
+  "split_counts": {
+    "train": 200,
+    "val": 0,
+    "test": 0
+  },
+  "class_split_counts": {
+    "train": {
+      "book": 2,
+      "school": 2,
+      "bored": 3,
+      "like": 3,
+      "france": 2,
+      "day": 6,
+      "happy": 6,
+      "sad": 5,
+      "want": 4,
+      "know": 3,
+      "need": 1,
+      "how": 1,
+      "yellow": 4,
+      "teacher": 2,
+      "deaf": 3,
+      "again": 6,
+      "sick": 2,
+      "mother": 4,
+      "father": 1,
+      "milk": 1,
+      "eat": 2,
+      "drink": 1,
+      "help": 2,
+      "you": 2,
+      "hurt": 1,
+      "hungry": 1,
+      "tired": 2,
+      "where": 3,
+      "play": 2,
+      "sister": 1,
+      "brother": 1,
+      "grandmother": 1,
+      "grandfather": 1,
+      "cousin": 1,
+      "blue": 3,
+      "hearing": 7,
+      "english": 2,
+      "forget": 1,
+      "fish": 2,
+      "brown": 4,
+      "work": 1,
+      "live": 7,
+      "black": 2,
+      "green": 2,
+      "here": 5,
+      "orange": 2,
+      "pink": 2,
+      "red": 2,
+      "spring": 2,
+      "white": 5,
+      "same": 2,
+      "dance": 3,
+      "bird": 3,
+      "read": 1,
+      "lost": 2,
+      "big": 5,
+      "sorry": 2,
+      "paper": 1,
+      "girl": 1,
+      "understand": 2,
+      "what": 2,
+      "who": 1,
+      "finish": 1,
+      "hello": 4,
+      "yes": 2,
+      "no": 1,
+      "fine": 4,
+      "thanks": 2,
+      "water": 1,
+      "nothing": 4,
+      "student": 4,
+      "computer": 2,
+      "sign": 4,
+      "bathroom": 3,
+      "name": 1,
+      "friend": 1,
+      "nice": 4,
+      "learn": 2,
+      "please": 4
+    },
+    "val": {},
+    "test": {}
+  }
+}

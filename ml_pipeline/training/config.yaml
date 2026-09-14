@@ -1,0 +1,6 @@
+model:
+  sequence_length: 30
+  confidence_threshold: 0.70
+training:
+  validation_split: 0.2
+  random_seed: 42

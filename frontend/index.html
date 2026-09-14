@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ASL Translator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-box">ASL</div>
+      <div><h1>ASL Translator</h1><span class="tagline">LIVE SIGN LANGUAGE COMPANION</span></div>
+    </div>
+    <div class="header-tools">
+      <div id="wordBadge" class="badge">WORDS: rules</div>
+      <select id="langSelect"><option value="en-US">English (US)</option></select>
+    </div>
+  </header>
+  <main id="container">
+    <section class="workspace-column">
+      <div class="card camera-card">
+        <div class="panel-heading"><div><span class="eyebrow">LIVE TRANSLATION</span><h2>Camera workspace</h2></div><span class="live-indicator"><i></i> LIVE</span></div>
+        <div class="video-wrap"><video id="video" autoplay playsinline muted></video><canvas id="overlay"></canvas><div id="camStatus" class="cam-status"></div></div>
+        <div class="camera-footer"><span><i class="status-dot"></i> Camera connected</span><span id="handsBadge" class="camera-meta">HANDS 0</span><span id="fpsBadge" class="camera-meta">FPS 0</span></div>
+      </div>
+      <div class="card gesture-card"><span class="eyebrow">RECOGNITION OUTPUT</span><h2>Current gesture</h2><div id="currentSign">--</div><div class="confidence-line"><span>Confidence</span><span id="confText">0%</span></div><div class="conf-bar"><div id="confFill"></div></div></div>
+      <div class="card status-card">
+        <div class="section-heading"><h2>Detection status</h2><span class="status-caption">SYSTEM OVERVIEW</span></div>
+        <div class="ds-grid">
+          <div class="ds-item"><span class="ds-lbl">Planned clips</span><span class="ds-num" id="dsPlanned">0</span></div>
+          <div class="ds-item"><span class="ds-lbl">Downloaded</span><span class="ds-num" id="dsClips">0 / 0</span><div class="ds-bar"><div id="dsClipBar"></div></div></div>
+          <div class="ds-item"><span class="ds-lbl">Word classes</span><span class="ds-num" id="dsWords">0</span></div>
+          <div class="ds-item"><span class="ds-lbl">Sequences</span><span class="ds-num" id="dsSeqs">0</span><div class="ds-bar"><div id="dsPlanBar" style="width:100%"></div></div></div>
+        </div>
+      </div>
+      <div class="card guide-card"><div class="section-heading"><h2>Sign guide</h2><span class="status-caption">QUICK REFERENCE</span></div><div id="guideGroups"></div></div>
+    </section>
+    <section class="insight-column">
+      <div class="card conversation-card"><div class="section-heading"><h2>Conversation</h2><span class="status-caption">YOUR TRANSLATION</span></div><textarea id="sentenceBox" rows="4" placeholder="Your translated sentence will appear here..."></textarea><div class="btn-grid"><button id="btnSpeak" class="primary">SPEAK</button><button id="btnClear">CLEAR</button><button id="btnSpace">SPACE</button><button id="btnBack">BACK</button><button id="btnAuto">AUTO-SPEAK</button><button id="btnMode">MODE: LETTERS</button><button id="btnDict">SIGN DICTIONARY</button></div></div>
+      <div class="card motion-card"><div class="section-heading"><h2>Motion signal</h2><span id="motionText">idle</span></div><div class="motion-row"><div class="motion-chip" id="motionChip"></div></div><div class="motion-row"><div class="conf-bar"><div id="motionFill"></div></div></div></div>
+      <div class="card word-card"><div class="section-heading"><h2>Current word</h2><span class="status-caption">MODEL OUTPUT</span></div><div id="currentWord">--</div><div class="conf-wrap"><div class="conf-bar"><div id="wordConfFill"></div></div><span id="wordConfText">0%</span></div></div>
+      <div class="card word-section-card"><div id="wordSection" style="display:none"><div id="wordList"></div><p class="hint">Perform a trained word sign; it is added to the sentence automatically.</p></div></div>
+    </section>
+  </main>
+  <div id="dictPanel"><div class="dict-head"><h3>Sign Dictionary</h3><button id="dictClose" aria-label="Close dictionary">×</button></div><input type="text" id="dictSearch" placeholder="Search signs..."><div id="dictList"></div></div>
+  <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script><script type="module" src="/js/state.js"></script><script type="module" src="/js/app.js"></script>
+</body>
+</html>
