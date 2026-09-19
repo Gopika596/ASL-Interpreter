@@ -121,7 +121,8 @@ def main():
     total_samples = len(y)
     num_classes = len(unique_labels)
     class_counts = np.bincount(y)
-    class_weights = total_samples / (num_classes * class_counts)
+    smooth = 1.0
+    class_weights = total_samples / (num_classes * (class_counts + smooth))
     class_weight_dict = {i: float(class_weights[i]) for i in range(num_classes)}
 
     # Augment training data with jitter only; V3 mirroring is not V4-safe.
