@@ -11,9 +11,14 @@ import numpy as np
 
 from app.core.config import CONF_THRESHOLD, WORD_CONF_THRESHOLD, SEQ_LEN
 from app.core.logging import get_logger
-from app.ml.model_loader import load_static_model, load_word_model
+from app.ml.model_loader import load_static_model, load_word_model, load_word_model_v4
 from app.ml.predictor import FEATURE_DIM, classify_rule
-from app.ml.preprocessing import normalize_landmarks, normalize_sequence
+from app.ml.preprocessing import (
+    normalize_landmarks,
+    normalize_sequence,
+    build_v4_features,
+    normalize_sequence_v4,
+)
 
 logger = get_logger(__name__)
 
@@ -90,6 +95,70 @@ def predict_word(sequence: list):
 
 
 # --------------------------------------------------------------------------- #
+# Sequence (dynamic word / phrase) inference — V4 two-hand (252-dim)          #
+# --------------------------------------------------------------------------- #
+def predict_word_v4(left_sequence, right_sequence):
+    """Classify a two-hand landmark sequence as a dynamic word (V4, 252-dim).
+
+    Parameters
+    ----------
+    left_sequence, right_sequence : array-like
+        Each ``(SEQ_LEN, 21, 3)`` or ``(SEQ_LEN, 63)`` raw landmark arrays.
+        ``None`` is accepted for a missing hand.
+
+    Returns
+    -------
+    tuple
+        ``(label, confidence, word_mode)`` where *word_mode* is ``"MODEL"``
+        or ``None`` (model not yet trained).
+    """
+    feats = normalize_sequence_v4(
+        np.asarray(left_sequence, dtype=np.float32)
+        if left_sequence is not None else None,
+        np.asarray(right_sequence, dtype=np.float32)
+        if right_sequence is not None else None,
+    )[None, ...]  # add batch dim → (1, 30, 252)
+
+    model, labels = load_word_model_v4()
+    if model is None:
+        return None, 0.0, None
+
+    probs = model.predict(feats, verbose=0)[0]
+    idx = int(np.argmax(probs))
+    conf = float(probs[idx])
+    label = str(labels[idx]) if conf >= WORD_CONF_THRESHOLD else None
+    return label, conf, "MODEL"
+
+
+def predict_word_v4_features(features: np.ndarray):
+    """Classify pre-built V4 features of shape ``(30, 252)``.
+
+    Convenience for callers that have already run the feature pipeline
+    (e.g. the offline trainer or a WebSocket endpoint).
+
+    Returns
+    -------
+    tuple
+        ``(label, confidence, word_mode)``.
+    """
+    if features.shape != (SEQ_LEN, 252):
+        raise ValueError(
+            f"expected features shape ({SEQ_LEN}, 252), got {features.shape}"
+        )
+    feats = np.asarray(features, dtype=np.float32)[None, ...]
+
+    model, labels = load_word_model_v4()
+    if model is None:
+        return None, 0.0, None
+
+    probs = model.predict(feats, verbose=0)[0]
+    idx = int(np.argmax(probs))
+    conf = float(probs[idx])
+    label = str(labels[idx]) if conf >= WORD_CONF_THRESHOLD else None
+    return label, conf, "MODEL"
+
+
+# --------------------------------------------------------------------------- #
 # Model status – mirrors the old /api/status payload                            #
 # --------------------------------------------------------------------------- #
 def get_model_status():
@@ -98,10 +167,13 @@ def get_model_status():
         load_static_model()[0], load_static_model()[1],
         load_word_model()[0], load_word_model()[1],
     )
+    word_model_v4, word_labels_v4 = load_word_model_v4()
     return {
         "static_mode": "MODEL" if static_model is not None else "RULES",
         "word_model": "MODEL" if word_model is not None else None,
         "word_labels": word_labels or [],
+        "word_model_v4": "MODEL" if word_model_v4 is not None else None,
+        "word_labels_v4": word_labels_v4 or [],
         "seq_len": SEQ_LEN,
         "conf_threshold": CONF_THRESHOLD,
         "word_conf_threshold": WORD_CONF_THRESHOLD,

@@ -11,6 +11,14 @@ PINKY_MCP, PINKY_PIP, PINKY_DIP, PINKY_TIP = 17, 18, 19, 20
 NUM_LANDMARKS = 21
 FEATURE_DIM = NUM_LANDMARKS * 3  # 63 features per hand (x, y, z)
 
+# --------------------------------------------------------------------------- #
+# V4 two-hand feature representation                                           #
+# [left_norm(63), right_norm(63), left_delta(63), right_delta(63)] = 252      #
+# --------------------------------------------------------------------------- #
+FEATURE_DIM_V4 = 252
+NUM_HANDS_V4 = 2
+HAND_FEATURES = 63          # 21 landmarks × 3 (x, y, z)
+
 # Standard 21-point hand skeleton edges (same as legacy HAND_CONNECTIONS)
 HAND_CONNECTIONS = [
     (0, 1), (1, 2), (2, 3), (3, 4),          # thumb

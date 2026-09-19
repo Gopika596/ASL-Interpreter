@@ -45,6 +45,7 @@ MANIFEST_DIR = DATASETS_DIR / "manifests"
 DEFAULT_MANIFEST = MANIFEST_DIR / "msasl100.json"
 DEFAULT_CLIPS_DIR = DATASETS_DIR / "raw" / "msasl100" / "clips"
 DEFAULT_OUTPUT_DIR = DATASETS_DIR / "processed" / "msasl100"
+DEFAULT_OUTPUT_DIR_V4 = DATASETS_DIR / "processed" / "msasl100_v4_24"
 SPLITS = ("train", "val", "test")
 
 # Resumable dead-URL tracker: a JSON list of manifest record IDs whose
@@ -371,6 +372,56 @@ def _sample_landmarks(video_path: Path, tracker, sequence_length: int) -> np.nda
     return np.stack([frames[index] for index in indices]).astype(np.float32)
 
 
+def _sample_landmarks_v4(
+    video_path: Path, tracker, sequence_length: int,
+) -> np.ndarray | None:
+    """Extract two-hand landmark frames and build a (T, 252) V4 feature sequence.
+
+    Uses ``HandTracker.process_two_hands`` to obtain left/right landmarks with
+    explicit handedness.  Missing hands are zero-filled consistently.
+    """
+    capture = cv2.VideoCapture(str(video_path))
+    left_frames: list[np.ndarray | None] = []
+    right_frames: list[np.ndarray | None] = []
+    try:
+        while True:
+            ok, frame = capture.read()
+            if not ok:
+                break
+            hands = tracker.process_two_hands(frame)
+            left_frames.append(hands["left"])
+            right_frames.append(hands["right"])
+    finally:
+        capture.release()
+
+    # Need at least some frames with at least one hand detected
+    valid = sum(1 for l, r in zip(left_frames, right_frames) if l is not None or r is not None)
+    if valid < max(5, sequence_length // 3):
+        return None
+
+    # Resample frame indices uniformly
+    indices = np.linspace(0, len(left_frames) - 1, sequence_length).round().astype(int)
+
+    # Build left/right sequences aligned to resampled indices
+    def collect(frames_list):
+        out = []
+        for idx in indices:
+            f = frames_list[idx]
+            if f is not None and f.shape == (21, 3):
+                out.append(f.astype(np.float32))
+            else:
+                out.append(np.zeros((21, 3), dtype=np.float32))
+        return np.stack(out)
+
+    left_seq = collect(left_frames)
+    right_seq = collect(right_frames)
+
+    # Build (30, 252) features: [left_norm, right_norm, left_delta, right_delta]
+    from app.ml.preprocessing import normalize_sequence_v4
+    features = normalize_sequence_v4(left_seq, right_seq)
+    return features.astype(np.float32)
+
+
 def extract_landmarks(
     manifest: dict[str, Any],
     clips_dir: Path,
@@ -425,6 +476,61 @@ def extract_landmarks(
     print(f"Finished: extracted={extracted}, existing={existing}, missing={missing}, rejected={rejected}")
 
 
+def extract_landmarks_v4(
+    manifest: dict[str, Any],
+    clips_dir: Path,
+    output_dir: Path,
+    split: str | None = None,
+    limit: int | None = None,
+    skip_dead: bool = True,
+) -> None:
+    """Convert downloaded clips into V4 two-hand feature sequences.
+
+    Same manifest and split preservation as :func:`extract_landmarks`, but
+    uses ``HandTracker(max_hands=2)`` and writes ``(30, 252)`` float32 arrays
+    (left/right normalized landmarks + deltas) to a separate output directory.
+    """
+    from app.ml.landmarks import HandTracker
+
+    records = [record for record in manifest["records"] if split is None or record["split"] == split]
+    if limit is not None:
+        records = records[:limit]
+    if skip_dead:
+        dead_ids = _load_dead_ids()
+        before = len(records)
+        records = [r for r in records if r["id"] not in dead_ids]
+        if before - len(records) > 0:
+            print(f"Skipped {before - len(records)} records with dead URLs")
+    sequence_length = int(manifest.get("sequence_length", SEQ_LEN))
+    tracker = HandTracker(max_hands=2, det_conf=0.5, track_conf=0.5)
+    extracted = existing = missing = rejected = 0
+    try:
+        for number, record in enumerate(records, start=1):
+            target = output_dir / record["split"] / record["directory"] / f"{record['id']}.npy"
+            if target.is_file():
+                existing += 1
+                continue
+            source = _clip_path(clips_dir, record)
+            if not source.is_file():
+                missing += 1
+                continue
+            sequence = _sample_landmarks_v4(source, tracker, sequence_length)
+            if sequence is None:
+                rejected += 1
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            np.save(target, sequence)
+            extracted += 1
+            if number % 25 == 0 or number == len(records):
+                print(f"[{number}/{len(records)}] extracted={extracted} existing={existing} missing={missing} rejected={rejected}")
+    finally:
+        tracker.close()
+    labels_path = output_dir / "labels.json"
+    labels_path.parent.mkdir(parents=True, exist_ok=True)
+    labels_path.write_text(json.dumps(manifest["vocabulary"], indent=2), encoding="utf-8")
+    print(f"Finished (V4): extracted={extracted}, existing={existing}, missing={missing}, rejected={rejected}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare MS-ASL100 sequences for the LSTM trainer")
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -452,7 +558,11 @@ def main() -> None:
     )
     extract_parser = subcommands.choices["extract"]
     extract_parser.add_argument("--clips-dir", type=Path, default=DEFAULT_CLIPS_DIR)
-    extract_parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    extract_parser.add_argument("--output-dir", type=Path, default=None)
+    extract_parser.add_argument(
+        "--feature-version", choices=["v3", "v4"], default="v3",
+        help="v3: single-hand (30,21,3) raw -> (30,63); v4: two-hand (30,252)",
+    )
     extract_parser.add_argument(
         "--skip-dead", action="store_true", default=True,
         help="skip records whose URLs previously failed (default: True)",
@@ -480,14 +590,31 @@ def main() -> None:
             skip_class_threshold=args.skip_class_threshold if args.prioritize else None,
         )
     else:
-        extract_landmarks(
-            manifest,
-            args.clips_dir,
-            args.output_dir,
-            args.split,
-            args.limit,
-            skip_dead=getattr(args, "skip_dead", True),
-        )
+        output_dir = args.output_dir
+        if output_dir is None:
+            output_dir = (
+                DEFAULT_OUTPUT_DIR_V4
+                if getattr(args, "feature_version", "v3") == "v4"
+                else DEFAULT_OUTPUT_DIR
+            )
+        if getattr(args, "feature_version", "v3") == "v4":
+            extract_landmarks_v4(
+                manifest,
+                args.clips_dir,
+                output_dir,
+                args.split,
+                args.limit,
+                skip_dead=getattr(args, "skip_dead", True),
+            )
+        else:
+            extract_landmarks(
+                manifest,
+                args.clips_dir,
+                output_dir,
+                args.split,
+                args.limit,
+                skip_dead=getattr(args, "skip_dead", True),
+            )
 
 
 if __name__ == "__main__":

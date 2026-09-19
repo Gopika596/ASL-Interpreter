@@ -74,6 +74,25 @@ class HandTracker:
             lms = np.array([[p.x, p.y, p.z] for p in hand], dtype=np.float32)
         return lms, result
 
+    def process_two_hands(self, frame_bgr):
+        """Run detection and return landmarks keyed by handedness."""
+        rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+        image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+        result = self.detector.detect_for_video(
+            image, self._next_timestamp()
+        )
+
+        hands = {"left": None, "right": None}
+        for index, hand_landmarks in enumerate(result.hand_landmarks or []):
+            handedness = result.handedness[index][0].category_name
+            key = handedness.lower()
+            if key in hands:
+                hands[key] = np.array(
+                    [[p.x, p.y, p.z] for p in hand_landmarks],
+                    dtype=np.float32,
+                )
+        return hands
+
     def draw(self, frame_bgr, result):
         """Draw the hand skeleton (connections + joints) on the frame."""
         if not getattr(result, "hand_landmarks", None):

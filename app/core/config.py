@@ -24,6 +24,10 @@ LABELS_PATH = os.path.join(MODELS_DIR, "v1", "labels.json")
 WORD_MODEL_PATH = os.path.join(MODELS_DIR, "v3_24", "word_model.keras")
 WORD_LABELS_PATH = os.path.join(MODELS_DIR, "v3_24", "word_labels.json")
 
+# V4 two-hand word model (252-dim features, not trained yet)
+WORD_MODEL_PATH_V4 = os.path.join(MODELS_DIR, "v4_24", "word_model.keras")
+WORD_LABELS_PATH_V4 = os.path.join(MODELS_DIR, "v4_24", "word_labels.json")
+
 # MediaPipe hand-landmarker task (lives inside the app package for runtime use)
 APP_ML_DIR = os.path.join(BASE_DIR, "app", "ml")
 HAND_LANDMARKER_TASK = os.path.join(APP_ML_DIR, "hand_landmarker.task")

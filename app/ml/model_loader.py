@@ -10,7 +10,14 @@ import io
 import json
 import os
 
-from app.core.config import LABELS_PATH, MODEL_PATH, WORD_LABELS_PATH, WORD_MODEL_PATH
+from app.core.config import (
+    LABELS_PATH,
+    MODEL_PATH,
+    WORD_LABELS_PATH,
+    WORD_LABELS_PATH_V4,
+    WORD_MODEL_PATH,
+    WORD_MODEL_PATH_V4,
+)
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -47,6 +54,15 @@ def load_static_model():
 def load_word_model():
     """Load the dynamic-word LSTM classifier. Returns (model, labels) or (None, None)."""
     return _load_single(WORD_MODEL_PATH, WORD_LABELS_PATH)
+
+
+def load_word_model_v4():
+    """Load the V4 two-hand word model (252-dim features).
+
+    Returns (model, labels) or (None, None) — same contract as
+    :func:`load_word_model` so callers can treat them uniformly.
+    """
+    return _load_single(WORD_MODEL_PATH_V4, WORD_LABELS_PATH_V4)
 
 
 def load_all_models():
