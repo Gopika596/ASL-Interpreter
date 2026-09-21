@@ -27,7 +27,7 @@ let wordPredictionPending = false;
 export function connect(onWordResult, onFrameResult) {
   // Detect protocol: use https:// for wss, http:// for ws
   const proto = location.protocol === "https:" ? "https://" : "http://";
-  const url = `${proto}//${location.host}`;
+  const url = `${proto}${location.host}/ws/realtime`;
 
   socket = io(url, {
     transports: ["websocket"], // force websocket only
@@ -85,16 +85,16 @@ export function sendLandmarks(landmarks) {
 }
 
 /**
- * Send a 30-frame landmark sequence for word prediction.
- * @param {Array<Array<Array<number>>>} sequence - 30 frames, each 21*3 numbers
+ * Send a two-hand 30-frame landmark sequence for V4 word prediction.
+ * @param {{left: Array, right: Array}} sequences - each side is 30x21x3
  */
-export function sendWordPrediction(sequence) {
+export function sendWordPrediction(sequences) {
   // Avoid overlapping requests
   if (wordPredictionPending || !socket || !socket.connected) {
     return;
   }
   wordPredictionPending = true;
-  socket.emit("predict_word", { sequence });
+  socket.emit("predict_word_v4", sequences);
 }
 
 /**

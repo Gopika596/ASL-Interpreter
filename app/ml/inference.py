@@ -97,7 +97,7 @@ def predict_word(sequence: list):
 # --------------------------------------------------------------------------- #
 # Sequence (dynamic word / phrase) inference — V4 two-hand (252-dim)          #
 # --------------------------------------------------------------------------- #
-def predict_word_v4(left_sequence, right_sequence):
+def predict_word_v4(left_sequence, right_sequence, model=None, labels=None):
     """Classify a two-hand landmark sequence as a dynamic word (V4, 252-dim).
 
     Parameters
@@ -119,7 +119,8 @@ def predict_word_v4(left_sequence, right_sequence):
         if right_sequence is not None else None,
     )[None, ...]  # add batch dim → (1, 30, 252)
 
-    model, labels = load_word_model_v4()
+    if model is None or labels is None:
+        model, labels = load_word_model_v4()
     if model is None:
         return None, 0.0, None
 

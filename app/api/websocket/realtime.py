@@ -7,15 +7,12 @@ does not support upgrade).
 """
 from __future__ import annotations
 
-import json
-
-from flask import Blueprint, request
+from flask import Blueprint, current_app, has_app_context, request
 from flask_socketio import emit, join_room
 
 from app.core.config import SEQ_LEN
 from app.core.logging import get_logger
-from app.ml.inference import predict_frame, predict_word
-from app.ml.preprocessing import normalize_sequence
+from app.ml.inference import predict_frame, predict_word_v4
 
 logger = get_logger(__name__)
 
@@ -29,6 +26,37 @@ def init_socketio(socketio):
     """Store the SocketIO instance so event handlers can emit."""
     global _socketio
     _socketio = socketio
+
+
+def _parse_v4_sequences(data):
+    """Validate raw two-hand landmarks before authoritative V4 preprocessing."""
+    import numpy as np
+
+    if not isinstance(data, dict):
+        raise ValueError("payload must be an object")
+    parsed = {}
+    for side in ("left", "right"):
+        sequence = data.get(side)
+        if not isinstance(sequence, list) or len(sequence) != SEQ_LEN:
+            raise ValueError(f"{side} must contain exactly {SEQ_LEN} frames")
+        frames = []
+        for frame in sequence:
+            array = np.asarray(frame, dtype=np.float32)
+            if array.shape != (21, 3):
+                raise ValueError(f"each {side} frame must have shape (21, 3)")
+            if not np.isfinite(array).all():
+                raise ValueError(f"{side} contains non-finite landmark values")
+            frames.append(array)
+        parsed[side] = frames
+    return parsed["left"], parsed["right"]
+
+
+def _predict_v4_payload(data):
+    """Validate a V4 payload and route it through the existing V4 predictor."""
+    left, right = _parse_v4_sequences(data)
+    cached_model = current_app.config.get("WORD_MODEL_V4") if has_app_context() else None
+    cached_labels = current_app.config.get("WORD_LABELS_V4") if has_app_context() else None
+    return predict_word_v4(left, right, model=cached_model, labels=cached_labels)
 
 
 def register_websocket(app, socketio):
@@ -68,33 +96,14 @@ def register_websocket(app, socketio):
             "mode": mode,
         }, namespace="/ws/realtime")
 
-    @socketio.on("predict_word", namespace="/ws/realtime")
-    def ws_predict_word(data):
-        """Receive a sequence of landmarks, return word prediction via WebSocket."""
-        import numpy as np
-
-        sequence = data.get("sequence")
-        if not sequence or len(sequence) != SEQ_LEN:
-            emit("error", {"error": f"sequence must be {SEQ_LEN} frames of 21 [x,y,z] points"},
-                 namespace="/ws/realtime")
-            return
-
-        # Convert each frame to numpy array of shape (21, 3)
+    @socketio.on("predict_word_v4", namespace="/ws/realtime")
+    def ws_predict_word_v4(data):
+        """Receive two-hand landmarks and return a V4 word prediction."""
         try:
-            sequence_np = [np.asarray(frame, dtype=np.float32) for frame in sequence]
-        except Exception as e:
-            emit("error", {"error": f"invalid sequence: {e}"},
-                 namespace="/ws/realtime")
+            label, conf, word_mode = _predict_v4_payload(data)
+        except (TypeError, ValueError) as exc:
+            emit("error", {"error": str(exc)}, namespace="/ws/realtime")
             return
-
-        # We expect each frame to be 21 points
-        for frame in sequence_np:
-            if frame.shape != (21, 3):
-                emit("error", {"error": "each frame must be 21 points"},
-                     namespace="/ws/realtime")
-                return
-
-        label, conf, word_mode = predict_word(sequence_np)
         emit("prediction_word", {
             "label": label,
             "confidence": round(conf, 4) if conf is not None else 0.0,

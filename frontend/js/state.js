@@ -13,9 +13,7 @@ import { ASLEngine } from "./asl_engine.js";
 // MediaPipe configuration
 export const WASM_URL =
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
-export const MODEL_URL =
-    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/" +
-    "hand_landmarker/float16/1/hand_landmarker.task";
+export const MODEL_URL = "/hand_landmarker.task";
 
 // DOM helper: accept either an element ID or a CSS selector.
 export const $ = (id) =>

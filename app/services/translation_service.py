@@ -48,8 +48,8 @@ class TranslationService:
 
     def _ensure_word_model(self):
         if self._word_model is None:
-            from app.ml.model_loader import load_word_model
-            self._word_model, self._word_labels = load_word_model()
+            from app.ml.model_loader import load_word_model_v4
+            self._word_model, self._word_labels = load_word_model_v4()
 
     @property
     def model_mode(self) -> str:
@@ -107,15 +107,18 @@ class TranslationService:
     # Sequence (dynamic word) translation                                 #
     # ------------------------------------------------------------------ #
     def predict_word(self, sequence: list) -> dict | None:
-        """Classify a frame sequence as a dynamic word.
+        """Classify a V4 two-hand sequence as a dynamic word.
 
         Returns ``None`` if no word model is available.
         """
         self._ensure_word_model()
         if self._word_model is None:
             return None
-        from app.ml.inference import predict_word as _predict_word
-        label, conf, word_mode = _predict_word(sequence)
+        from app.ml.inference import predict_word_v4
+        left, right = sequence
+        label, conf, word_mode = predict_word_v4(
+            left, right, model=self._word_model, labels=self._word_labels
+        )
         return {
             "label": label,
             "confidence": round(conf, 4),

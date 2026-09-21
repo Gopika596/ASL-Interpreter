@@ -1,5 +1,5 @@
 /**
- * Translator — sentence building, commit logic, word prediction,
+ * Translator ï¿½ sentence building, commit logic, word prediction,
  * mode switching, and the main animation loop.
  */
 import { $, state, video } from "./state.js";
@@ -74,6 +74,36 @@ export function toggleMode() {
 }
 
 let wsInitialized = false;
+const zeroHandFrame = () =>
+  Array.from({ length: 21 }, () => [0, 0, 0]);
+const leftSequence = [];
+const rightSequence = [];
+let wordBufferStarted = false;
+
+function appendWordFrame(hands) {
+  const byHand = { Left: null, Right: null };
+  for (const hand of hands || []) byHand[hand.handedness] = hand.lm;
+
+  leftSequence.push(byHand.Left || zeroHandFrame());
+  rightSequence.push(byHand.Right || zeroHandFrame());
+  if (leftSequence.length > 30) leftSequence.shift();
+  if (rightSequence.length > 30) rightSequence.shift();
+}
+
+function clearWordBuffers() {
+  leftSequence.length = 0;
+  rightSequence.length = 0;
+  wordBufferStarted = false;
+}
+
+function handleWordResult(label, confidence) {
+  if (!label) return;
+  const committed = stabilizeWord(label);
+  if (committed) commitWord(committed);
+  $("currentWord").textContent = label;
+  $("wordConfFill").style.width = Math.min(confidence * 100, 100) + "%";
+  $("wordConfText").textContent = Math.round(confidence * 100) + "%";
+}
 
 /**
  * Initialize WebSocket connection for word prediction.
@@ -84,18 +114,7 @@ function initWebSocket() {
   wsInitialized = true;
 
   // We'll use the same callback for word prediction as we use for the HTTP fallback
-  const onWordResult = (label, confidence) => {
-    if (label) {
-      const committed = stabilizeWord(label);
-      if (committed) commitWord(committed);
-      $("currentWord").textContent = label;
-      $("wordConfFill").style.width = Math.min(confidence * 100, 100) + "%";
-      $("wordConfText").textContent = Math.round(confidence * 100) + "%";
-    }
-  };
-
-  // We don't have a frame prediction callback from the translator, so we pass a noop
-  connect(onWordResult, () => {});
+  connect(handleWordResult, () => {});
 }
 
 export async function loop() {
@@ -135,36 +154,16 @@ export async function loop() {
       }
       drawHands(hands, liveByHand);
       for (const c of out.commits) commit(c);
-      if (state.cfg && state.cfg.word_mode === "MODEL" && hands.length) {
+      if (state.cfg && state.cfg.word_mode === "MODEL") {
         state.frameNo++;
-        state.seqBuf.push(hands[0].lm);
-        if (state.seqBuf.length > state.cfg.seq_len) state.seqBuf.shift();
-        if (state.seqBuf.length === state.cfg.seq_len && state.frameNo % 4 === 0) {
-          // Try WebSocket first, fall back to HTTP
-          if (wsInitialized) {
-            // WebSocket is already initialized, send via WS
-            sendWordPrediction(state.seqBuf, (label, confidence) => {
-              if (label) {
-                const committed = stabilizeWord(label);
-                if (committed) commitWord(committed);
-                $("currentWord").textContent = label;
-                $("wordConfFill").style.width = Math.min(confidence * 100, 100) + "%";
-                $("wordConfText").textContent = Math.round(confidence * 100) + "%";
-              }
-            });
-          } else {
-            // Initialize WebSocket and send
-            initWebSocket();
-            sendWordPrediction(state.seqBuf, (label, confidence) => {
-              if (label) {
-                const committed = stabilizeWord(label);
-                if (committed) commitWord(committed);
-                $("currentWord").textContent = label;
-                $("wordConfFill").style.width = Math.min(confidence * 100, 100) + "%";
-                $("wordConfText").textContent = Math.round(confidence * 100) + "%";
-              }
-            });
-          }
+        if (!wordBufferStarted) wordBufferStarted = true;
+        appendWordFrame(hands);
+        if (leftSequence.length === 30 && state.frameNo % 4 === 0) {
+          if (!wsInitialized) initWebSocket();
+          sendWordPrediction({
+            left: leftSequence,
+            right: rightSequence,
+          });
           // Note: We do not wait for the WebSocket response before continuing the loop.
           // The WebSocket response will update the UI asynchronously.
           // We also do not fall back to HTTP here because we are using WebSocket.
@@ -177,6 +176,10 @@ export async function loop() {
       }
     } else {
       state.trail = [];
+      if (state.cfg && state.cfg.word_mode === "MODEL" && wordBufferStarted) {
+        state.frameNo++;
+        appendWordFrame([]);
+      }
     }
     state.frames++;
     const now = performance.now();

@@ -17,6 +17,7 @@ import webbrowser
 from flask import Flask, send_from_directory
 
 from app.core.config import (
+    APP_ML_DIR,
     CORS_ORIGINS,
     FRONTEND_DIR,
     HOST,
@@ -34,13 +35,14 @@ from app.api.routes.translation import translation_bp
 from app.api.routes.model import model_bp
 
 # Try to import optional WebSocket support
-_socketio = None
+_has_socketio = False
 try:
     from flask_socketio import SocketIO
     from app.api.websocket.realtime import register_websocket
     _has_socketio = True
 except ImportError:
-    _has_socketio = False
+    SocketIO = None  # type: ignore
+    register_websocket = None  # type: ignore
     logger.info("flask-socketio not installed — WebSocket endpoints disabled")
 
 
@@ -73,6 +75,12 @@ def create_app() -> Flask:
     def index():
         return send_from_directory(FRONTEND_DIR, "index.html")
 
+    # --- MediaPipe hand-landmarker model ----------------------------------
+    @app.route("/hand_landmarker.task")
+    def hand_landmarker_task():
+        """Serve the local MediaPipe hand-landmarker model to the browser."""
+        return send_from_directory(APP_ML_DIR, "hand_landmarker.task")
+
     @app.route("/<path:filename>")
     def frontend_assets(filename):
         return send_from_directory(FRONTEND_DIR, filename)
@@ -96,12 +104,16 @@ def load_models_background(app: Flask):
         from app.ml.model_loader import load_all_models
 
         static_m, static_l, word_m, word_l = load_all_models()
+        from app.ml.model_loader import load_word_model_v4
+        word_v4_m, word_v4_l = load_word_model_v4()
         app.config["STATIC_MODEL"] = static_m
         app.config["STATIC_LABELS"] = static_l
         app.config["WORD_MODEL"] = word_m
         app.config["WORD_LABELS"] = word_l
-        if word_m is not None:
-            logger.info("[models] word LSTM ready (%d words)", len(word_l))
+        app.config["WORD_MODEL_V4"] = word_v4_m
+        app.config["WORD_LABELS_V4"] = word_v4_l
+        if word_v4_m is not None:
+            logger.info("[models] V4 word LSTM ready (%d words)", len(word_v4_l or []))
         if static_m is not None:
             logger.info("[models] static classifier ready (%d labels)", len(static_l))
         else:
