@@ -46,7 +46,8 @@ def predict_frame(landmarks: np.ndarray, mode: str = "LETTERS"):
 
     model, labels = load_static_model()
     if model is not None and labels is not None:
-        probs = model.predict(feats[None, ...], verbose=0)[0]
+        seq = np.tile(feats[None, :], (SEQ_LEN, 1)).astype(np.float32)
+        probs = model.predict(seq[None, ...], verbose=0)[0]
         idx = int(np.argmax(probs))
         conf = float(probs[idx])
         if conf >= CONF_THRESHOLD:

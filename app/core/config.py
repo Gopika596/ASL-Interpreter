@@ -19,8 +19,8 @@ RAW_SEQ_DIR = os.path.join(DATA_DIR, "raw_seq")  # dynamic word sequences (.npy 
 
 # Model / asset directories
 MODELS_DIR = os.environ.get("MODELS_DIR", os.path.join(BASE_DIR, "ml_pipeline", "models"))
-MODEL_PATH = os.path.join(MODELS_DIR, "v1", "sign_model.keras")
-LABELS_PATH = os.path.join(MODELS_DIR, "v1", "labels.json")
+MODEL_PATH = os.path.join(MODELS_DIR, "v3_24", "word_model.keras")
+LABELS_PATH = os.path.join(MODELS_DIR, "v3_24", "word_labels.json")
 WORD_MODEL_PATH = os.path.join(MODELS_DIR, "v3_24", "word_model.keras")
 WORD_LABELS_PATH = os.path.join(MODELS_DIR, "v3_24", "word_labels.json")
 

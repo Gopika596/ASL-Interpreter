@@ -6,6 +6,10 @@ from app.ml.preprocessing import (
     normalize_landmarks,
     pad_sequence,
     extract_features,
+    normalize_sequence_v4,
+    build_v4_features,
+    compute_temporal_deltas,
+    normalize_hand_pts,
 )
 
 
@@ -55,3 +59,109 @@ def test_extract_features():
     assert isinstance(feats, np.ndarray)
     # Features should be flattened 3D coordinates
     assert feats.shape == (63,)
+
+
+# ---------------------------------------------------------------------------
+# V4 two-hand feature pipeline
+# ---------------------------------------------------------------------------
+
+def test_normalize_hand_pts_shape():
+    """normalize_hand_pts returns a 63-dim vector."""
+    pts = np.random.rand(21, 3).astype(np.float32)
+    out = normalize_hand_pts(pts)
+    assert out.shape == (63,)
+    assert out.dtype == np.float32
+
+
+def test_normalize_hand_pts_none():
+    """normalize_hand_pts returns zeros for None input."""
+    out = normalize_hand_pts(None)
+    assert out.shape == (63,)
+    assert np.allclose(out, 0)
+
+
+def test_compute_temporal_deltas_shape():
+    """compute_temporal_deltas returns (T, 63)."""
+    seq = np.random.rand(30, 63).astype(np.float32)
+    out = compute_temporal_deltas(seq)
+    assert out.shape == (30, 63)
+    assert out.dtype == np.float32
+
+
+def test_compute_temporal_deltas_first_frame_zero():
+    """The first frame's delta is deterministically zero-filled."""
+    seq = np.random.rand(30, 63).astype(np.float32)
+    out = compute_temporal_deltas(seq)
+    assert np.allclose(out[0], 0)
+
+
+def test_compute_temporal_deltas_subsequent_frames():
+    """Subsequent deltas are frame[i] - frame[i-1]."""
+    seq = np.arange(30 * 63, dtype=np.float32).reshape(30, 63)
+    out = compute_temporal_deltas(seq)
+    assert np.allclose(out[1:], seq[1:] - seq[:-1])
+
+
+def test_build_v4_features_shape():
+    """build_v4_features returns (T, 252)."""
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    out = build_v4_features(left, right)
+    assert out.shape == (30, 252)
+    assert out.dtype == np.float32
+
+
+def test_build_v4_features_blocks():
+    """V4 features are structured as [left_norm, right_norm, left_delta, right_delta]."""
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    out = build_v4_features(left, right)
+    # First 63 dims: left_norm
+    assert out[:, :63].shape == (30, 63)
+    # Next 63 dims: right_norm
+    assert out[:, 63:126].shape == (30, 63)
+    # Next 63 dims: left_delta
+    assert out[:, 126:189].shape == (30, 63)
+    # Last 63 dims: right_delta
+    assert out[:, 189:].shape == (30, 63)
+
+
+def test_normalize_sequence_v4_shape():
+    """normalize_sequence_v4 returns (30, 252)."""
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    out = normalize_sequence_v4(left, right)
+    assert out.shape == (30, 252)
+    assert out.dtype == np.float32
+
+
+def test_normalize_sequence_v4_short_sequence():
+    """normalize_sequence_v4 pads shorter sequences to 30 frames."""
+    left = np.random.rand(10, 21, 3).astype(np.float32)
+    right = np.random.rand(10, 21, 3).astype(np.float32)
+    out = normalize_sequence_v4(left, right)
+    assert out.shape == (30, 252)
+
+
+def test_normalize_sequence_v4_none_hand():
+    """normalize_sequence_v4 handles None for a missing hand."""
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    out = normalize_sequence_v4(left, None)
+    assert out.shape == (30, 252)
+
+
+def test_normalize_sequence_v4_none_both():
+    """normalize_sequence_v4 with both None returns (30, 252) of zeros.
+
+    Missing hands are zero-filled per the V4 design: each of the four
+    blocks (left_norm, right_norm, left_delta, right_delta) must be zero.
+    """
+    out = normalize_sequence_v4(None, None)
+    assert out.shape == (30, 252)
+    assert out.dtype == np.float32
+    assert np.allclose(out, 0)
+    # Verify each of the four 63-dim blocks is zero
+    assert np.allclose(out[:, :63], 0)       # left_norm
+    assert np.allclose(out[:, 63:126], 0)    # right_norm
+    assert np.allclose(out[:, 126:189], 0)   # left_delta
+    assert np.allclose(out[:, 189:], 0)      # right_delta
