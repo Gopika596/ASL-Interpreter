@@ -1,0 +1,89 @@
+{
+  "protected_files_checked": 7919,
+  "modified_count": 0,
+  "missing_count": 0,
+  "added_unexpected_count": 0,
+  "modified": [],
+  "missing": [],
+  "added_unexpected": [],
+  "prior_trees": {
+    "ml_pipeline/models/exp_16": {
+      "files": 4,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_24": {
+      "files": 27,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_16": {
+      "files": 586,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_24": {
+      "files": 772,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/northtexas_day4": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/northtexas_day4": {
+      "files": 12,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day4": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY3": {
+      "files": 1,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY4": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day5": {
+      "files": 7,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day5": {
+      "files": 56,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day5": {
+      "files": 35,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day5": {
+      "files": 24,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY5": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day6": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day6": {
+      "files": 170,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day6": {
+      "files": 150,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day6": {
+      "files": 29,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY6": {
+      "files": 0,
+      "unchanged": true
+    }
+  },
+  "all_prior_trees_unchanged": true,
+  "pass": true
+}

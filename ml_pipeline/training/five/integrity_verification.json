@@ -1,0 +1,164 @@
+{
+  "protected_files_checked": 7939,
+  "modified_count": 0,
+  "missing_count": 0,
+  "added_unexpected_count": 2774,
+  "modified": [],
+  "missing": [],
+  "added_unexpected": [
+    "models:ml_pipeline/models/exp_99/checkpoints/v1_official_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v1_official_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v2_official_noaug_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v2_official_noaug_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v3_official_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v3_official_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v4_aux_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v4_aux_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v5_aux_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v5_aux_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v6_official_small_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v6_official_small_s7.keras",
+    "models:ml_pipeline/models/exp_99/confusion_matrix.csv",
+    "models:ml_pipeline/models/exp_99/curves.csv",
+    "models:ml_pipeline/models/exp_99/curves_selected.csv",
+    "models:ml_pipeline/models/exp_99/evaluation_results.json",
+    "models:ml_pipeline/models/exp_99/selected_config.json",
+    "models:ml_pipeline/models/exp_99/split_coverage_audit.json",
+    "models:ml_pipeline/models/exp_99/sweep_results.json",
+    "models:ml_pipeline/models/exp_99/word_labels.json",
+    "models:ml_pipeline/models/exp_99/word_model.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v1_official_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v1_official_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v3_official_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v3_official_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99_control93/confusion_matrix.csv",
+    "models:ml_pipeline/models/exp_99_control93/curves.csv",
+    "models:ml_pipeline/models/exp_99_control93/curves_selected.csv",
+    "models:ml_pipeline/models/exp_99_control93/evaluation_results.json",
+    "models:ml_pipeline/models/exp_99_control93/selected_config.json",
+    "models:ml_pipeline/models/exp_99_control93/sweep_results.json",
+    "models:ml_pipeline/models/exp_99_control93/word_labels.json",
+    "models:ml_pipeline/models/exp_99_control93/word_model.keras",
+    "processed:ml_pipeline/datasets/processed/exp_99/manifest.json",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/AGAIN/test_001977_c026.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/AGAIN/test_002282_c026.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/AGAIN/test_003405_c026.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/AGAIN/test_003406_c026.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BAD/test_002472_c081.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BAD/test_003859_c081.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BATHROOM/test_001897_c057.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BATHROOM/test_001979_c057.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BEAUTIFUL/test_000536_c062.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BEAUTIFUL/test_001398_c062.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BEAUTIFUL/test_002473_c062.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BEAUTIFUL/test_003869_c062.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BIG/test_001197_c088.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BIG/test_002341_c088.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BIG/test_002476_c088.npy",
+    "processed:ml_pipeline/datasets/processed/exp_99/test/official/BIG/test_003678_c088.npy"
+  ],
+  "prior_trees": {
+    "ml_pipeline/models/exp_16": {
+      "files": 4,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_24": {
+      "files": 27,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_16": {
+      "files": 586,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_24": {
+      "files": 772,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/northtexas_day4": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/northtexas_day4": {
+      "files": 12,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day4": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY3": {
+      "files": 1,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY4": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day5": {
+      "files": 7,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day5": {
+      "files": 56,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day5": {
+      "files": 35,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day5": {
+      "files": 24,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY5": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day6": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day6": {
+      "files": 170,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day6": {
+      "files": 150,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day6": {
+      "files": 29,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY6": {
+      "files": 0,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_28": {
+      "files": 0,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_100": {
+      "files": 0,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_28": {
+      "files": 0,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_100": {
+      "files": 0,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day7": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY7": {
+      "files": 0,
+      "unchanged": true
+    }
+  },
+  "all_prior_trees_unchanged": true,
+  "pass": false
+}

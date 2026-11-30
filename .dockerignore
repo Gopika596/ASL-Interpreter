@@ -1,0 +1,232 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Version control
+.git/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Logs
+*.log
+*.out
+*.err
+
+# Data and models (mounted as volumes in Docker)
+data/
+ml_pipeline/datasets/
+ml_pipeline/processed/
+ml_pipeline/models/v1/
+ml_pipeline/models/v2/
+ml_pipeline/models/v3_24/
+
+# Documentation
+docs/
+scripts/
+legacy/
+Microsoft/
+
+# Temporary files
+*.tmp
+*.temp
+*.backup
+*.bak
+*.cache
+*~
+
+# Test files
+tests/
+test_*.py
+*_test.py
+
+# Docker
+Dockerfile
+docker-compose.yml
+docker-compose*.yml
+Dockerfile.*
+
+# Misc
+.nul
+err.txt
+err2.txt
+out.txt
+out2.txt
+extract_log.txt
+test_fetch.py
+fix_indent.py
+analyze_clips.py
+analyze_data.py
+pyproject.toml
+
+# Python artifacts
+__pypackages__/
+.cpython-*/
+.pyre/
+.mypy_cache/
+.dmypy.json
+.dmypy.cmd
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Firebase
+firebase-debug.log
+
+# Jupyter
+.ipynb_checkpoints
+
+# Translations
+*.mo
+*.pot
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Sphinx
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# mypy
+.mypy_cache/
+.dmypy.json
+.dmypy.cmd
+.pyre/
+
+# Typeshed
+stubs
+
+# Cython debug symbols
+cython_debug
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mkdocs
+/site
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Apple
+.DS_Store
+._.DS_Store
+_.DS_Store
+.DS_Store?
+.appex
+*.app
+*.ipa
+*.plist
+*.ppf
+*.pbxproj
+*.xcworkspace
+*.xcodeproj
+*.xcshareddata
+*.xcschemes
+*.xccheckout
+
+# Android
+.android/
+.apt_generated/
+.cxxflags
+.dmtrace
+.externalNativeBuild/
+.generated/
+.gradle/
+.helpers/
+.jni/
+.lint/
+.lintTmp/
+.res/
+.resValues/
+.src/
+.tests/
+.tmp/
+.build/
+.cmake/
+
+# Linux
+*~
+*.tmp
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lk
+
+# Terraform
+.terraform
+.terraform.lock.hcl
+
+# Poetry
+poetry.lock
+
+# SDKMAN
+.sdkman
+
+# Directory for tooling logs
+*.log
+*.out
+*.err
+
+# FFmpeg
+tools/ffmpeg/
+tools/ffmpeg.zip
+
+# Index backups
+index.html.backup
+
+# Continue marker
+Continue

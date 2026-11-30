@@ -23,6 +23,7 @@
  */
 
 // ----------------------------------------------------------------- indices
+import {predictStatic, staticClassifierReady} from './static_classifier.js';
 export const WRIST = 0;
 export const T_CMC = 1, T_MCP = 2, T_IP = 3, T_TIP = 4;
 export const I_MCP = 5, I_PIP = 6, I_DIP = 7, I_TIP = 8;
@@ -91,7 +92,9 @@ export class HandGeom {
     // palm frame axes
     const ahRaw = vsub(p[P_MCP], p[I_MCP]);
     this.ahLen = Math.max(vlen(ahRaw) / S, 0.4);
-    this.ah = vnorm([ahRaw[0] * this.sx, ahRaw[1], ahRaw[2]]);
+    // Both vectors in the projection must use the SAME coordinate frame.
+    // Reflecting only this axis inverted thumb zones for left hands.
+    this.ah = vnorm(ahRaw);
     this.up = vnorm(vsub(p[M_MCP], p[WRIST]));
     this.nz = vcross(
       vnorm(vsub(p[I_MCP], p[WRIST])),
@@ -127,7 +130,8 @@ export class HandGeom {
       this.straight.push(sc);
       this.pipCos.push(pc);
       this.dipCos.push(dc);
-      this.ext.push(reach > 0.88 && sc > 0.74);
+      // Allow a small natural bend, while retaining both length and joint gates.
+      this.ext.push(reach > 0.86 && sc > 0.70);
       this.hooked.push(pc > 0.65 && dc < 0.78 && reach < 0.92);
       this.curled.push(sc < 0.42);
       this.tipRaise.push(raise);
@@ -170,9 +174,8 @@ export class HandGeom {
     this.gapMR = vdist(p[M_TIP], p[R_TIP]) / S;
     this.gapRP = vdist(p[R_TIP], p[P_TIP]) / S;
     this.spreadAvg = (this.gapIM + this.gapMR + this.gapRP) / 3;
-    this.crossedIM =
-      ((p[M_TIP][0] - p[I_TIP][0]) * (p[M_MCP][0] - p[I_MCP][0]) *
-       this.sx * this.sx) < 0 && this.gapIM < 0.42;
+    this.crossedIM = vdot(vsub(p[M_TIP], p[I_TIP]),
+                         vsub(p[M_MCP], p[I_MCP])) < 0 && this.gapIM < 0.42;
 
     this.extCount = this.ext.filter(Boolean).length;
   }
@@ -215,6 +218,12 @@ export class HandGeom {
 }
 
 // ------------------------------------------------------------ static rules
+/** A near-contact pinch must be distinct from every other fingertip. */
+function isolatedPinch(g, finger) {
+  return !g.ext[finger] && g.pinch[finger] < 0.38 &&
+    g.pinch.every((distance, i) => i === finger || distance > g.pinch[finger] + 0.12);
+}
+
 /** Image-space thumb direction, canonicalized; returns its UP component. */
 function thumbDirUp(g) {
   const p = g.raw;
@@ -233,6 +242,7 @@ function thumbDirUp(g) {
  * @returns {{label:string, conf:number}|null}
  */
 export function classifyStatic(g, mode = "LETTERS") {
+  if (staticClassifierReady()) return g.classifierPoints ? predictStatic(g.classifierPoints,g.handedness,mode) : null;
   // gestures valid in both modes -------------------------------------
   if (g.extCount === 0 && g.thumbOut && g.thumbStraight) {
     if (thumbDirUp(g) > 0.50 && g.thumbRaise > 0.32) {
@@ -252,7 +262,7 @@ export function lettersStatic(g) {
 
   // F : index tip pinched against thumb, other three fingers up
   // (the index itself curls into the ring, so it is never "extended")
-  if (em && er && ep && !ei && pin[0] < 0.34) {
+  if (em && er && ep && isolatedPinch(g, 0)) {
     return { label: "F", conf: clamp(1.1 - pin[0], 0.6, 0.96) };
   }
   // W : index+middle+ring spread, pinky down
@@ -273,19 +283,16 @@ export function lettersStatic(g) {
 
   // ---- two-finger family U V H K P ----------------------------------
   if (g.isIMPair) {
-    // One of the pair only HALF raised -> it is an index-dominant pose
-    // (relaxed D / "1"), never a clean U/V/H/K.
-    if (g.reach[0] < 0.90 || g.reach[1] < 0.90) {
-      return indexFamily(g);
-    }
-    if (g.idxSide > 0.62) {
-      return g.gapIM < 0.36
-        ? { label: "H", conf: 0.86 }
-        : { label: "V", conf: 0.62 };
-    }
+    // Both fingers already passed the length AND joint-angle extension gates.
+    // Do not reinterpret a mildly bent pair as a one-finger sign.
     if (g.idxUp < -0.35) {
       // pointing down: K flipped = P (thumb wedged between)
       return g.thumbOut ? { label: "P", conf: 0.8 } : null;
+    }
+    if (g.idxSide > 0.78) {
+      return g.gapIM < 0.36
+        ? { label: "H", conf: 0.86 }
+        : { label: "V", conf: 0.62 };
     }
     if (g.gapIM < 0.30) return { label: "U", conf: 0.9 };
     const between = g.thumbRaise > 0.10 && g.tProj > -0.05 && g.tProj < 0.55;
@@ -326,7 +333,7 @@ export function indexFamily(g) {
   const tUp = thumbDirUp(g);
   if (g.thumbOut) {
     if (g.idxUp < -0.35) return { label: "Q", conf: 0.82 };
-    if (g.idxSide > 0.58) {
+    if (g.idxSide > 0.78) {
       // G : index points sideways, thumb lying parallel above it
       return tUp > -0.50 ? { label: "G", conf: 0.85 } : null;
     }
@@ -370,7 +377,8 @@ export function closedHandStatic(g) {
 
   // O : all fingertips curve around to the thumb, tips stay above knuckles
   if (maxPinMRP < 0.60 && pin[0] < 0.70 && tipsUp >= 2) {
-    return { label: "O", conf: clamp(1.05 - maxPinMRP, 0.6, 0.92) };
+    // A matched O must not be made uncommittable by an unrelated distance score.
+    return { label: "O", conf: clamp(1.05 - maxPinMRP, 0.72, 0.92) };
   }
   // E : fingertips folded DOWN against the palm, thumb resting centrally
   // over them (low, near the index half -- an S crosses further across)
@@ -380,7 +388,7 @@ export function closedHandStatic(g) {
   }
   // C : wide thumb-index aperture, everything curved
   if (pin[0] >= 0.45 && pin[0] <= 1.40 && maxPinMRP > 0.70 && tipsUp >= 1) {
-    return { label: "C", conf: clamp(pin[0] / 1.3, 0.6, 0.9) };
+    return { label: "C", conf: clamp(pin[0] / 1.3, 0.72, 0.9) };
   }
   // T / N / M : thumb tip tucked INTO a gap between the knuckles.
   // Bands are measured along the knuckle-row axis (tp) with a height
@@ -543,10 +551,10 @@ export function numbersStatic(g) {
   }
   // 9..6 : one fingertip pinched to the thumb, the OTHER THREE extended
   // (the pinching finger itself is curled into the ring, never "extended")
-  if (em && er && ep && pin[0] < 0.34) return { label: "9", conf: 0.95 };
-  if (ei && er && ep && pin[1] < 0.34) return { label: "8", conf: 0.92 };
-  if (ei && em && ep && pin[2] < 0.34) return { label: "7", conf: 0.92 };
-  if (ei && em && er && pin[3] < 0.36) return { label: "6", conf: 0.92 };
+  if (em && er && ep && isolatedPinch(g, 0)) return { label: "9", conf: 0.95 };
+  if (ei && er && ep && isolatedPinch(g, 1)) return { label: "8", conf: 0.92 };
+  if (ei && em && ep && isolatedPinch(g, 2)) return { label: "7", conf: 0.92 };
+  if (ei && em && er && isolatedPinch(g, 3)) return { label: "6", conf: 0.92 };
 
   if (g.extCount === 4) {
     return g.thumbOut
@@ -558,13 +566,13 @@ export function numbersStatic(g) {
   // 1 : index clearly up while every neighbour stays clearly below full
   //     extension -- relaxed real hands flicker the middle finger across
   //     the plain ext threshold, dominance handles them.
-  if (g.isIndexDominant && g.idxUp > 0.15) return { label: "1", conf: 0.88 };
   // 2 : index+middle BOTH fully extended, spread upright
   if (g.isIMPair) {
-    if (g.reach[0] < 0.90 || g.reach[1] < 0.93) return null; // half-raised
-    if (g.idxSide > 0.62 || g.idxUp < -0.35) return null; // H/P are not 2
+    if (g.idxSide > 0.78 || g.idxUp < -0.35) return null; // H/P are not 2
     return { label: "2", conf: g.gapIM >= 0.28 ? 0.92 : 0.55 };
   }
+  // Evaluate the distinct two-finger family BEFORE relaxed index dominance.
+  if (g.isIndexDominant && g.idxUp > 0.15) return { label: "1", conf: 0.88 };
   // 1 : index up, rest folded any way (this is exactly why D reads as 1 here)
   if (g.isIndexOnly && g.idxUp > 0.15) return { label: "1", conf: 0.9 };
   return null;
@@ -659,7 +667,7 @@ export class MotionEngine {
    * @param {Array<HandGeom>} hands
    * @returns {{events:string[], suppress:Set<string>}}
    */
-  update(ts, hands) {
+  update(ts, hands, mode = "WORDS") {
     const events = [];
     this.suppress = new Set();
     this.status = { kind: null, pct: 0 };
@@ -714,7 +722,7 @@ export class MotionEngine {
       const gap = Math.hypot(
         ga.raw[WRIST][0] - gb.raw[WRIST][0],
         ga.raw[WRIST][1] - gb.raw[WRIST][1]);
-      if (gap < 4.6 * savg) this.pairZone = true;
+      if (mode === "WORDS" && gap < 4.6 * savg) this.pairZone = true;
     }
 
     // ---- reset-on-transition -----------------------------------------
@@ -785,11 +793,11 @@ export class MotionEngine {
     // may fire for a short time (prevents chain-fires like SORRY->YES).
     const locked = ts < this.lockUntil;
 
-    if (entries.length && !locked && !this.pairZone) {
+    if (entries.length && !locked && !this.pairZone && mode !== "NUMBERS") {
       const dom = entries.slice().sort((a, b) => b.geom.S - a.geom.S)[0];
-      events.push(...this._single(ts, dom.key, dom.geom.sx));
+      events.push(...this._single(ts, dom.key, dom.geom.sx, mode));
     }
-    if (entries.length === 2 && !locked &&
+    if (mode === "WORDS" && entries.length === 2 && !locked &&
         entries[0].key !== entries[1].key) {
       // Pair words live INSIDE the interaction zone -- the zone only
       // mutes single-hand letters below.
@@ -815,10 +823,12 @@ export class MotionEngine {
       if (buf.length < 8 || this._pathLen(buf, "w") < 0.014) continue;
       const frac = (k) =>
         buf.filter((e) => e.shape[k]).length / buf.length;
+      if (mode === "NUMBERS") continue;
       if (frac("pinky") > 0.7)
         ["I", "Y"].forEach((l) => this.suppress.add(l));
       else if (frac("idx") > 0.7)
         ["D", "X"].forEach((l) => this.suppress.add(l));
+      else if (mode !== "WORDS") continue;
       else if (frac("flat") > 0.7 || frac("open") > 0.7)
         ["B", "4", "5"].forEach((l) => this.suppress.add(l));
       else if (frac("fist") > 0.7)
@@ -827,7 +837,7 @@ export class MotionEngine {
         ["U", "V", "H", "R", "K", "P", "2"]
           .forEach((l) => this.suppress.add(l));
     }
-    return { events, suppress: this.suppress };
+    return { events, suppress: this.suppress, resetStatics: this.resetStatics };
   }
 
   /** Path-sampling spacing matched to the camera's real frame interval. */
@@ -858,7 +868,7 @@ export class MotionEngine {
   }
 
   /** Single-hand motion detectors (dominant hand's buffer). */
-  _single(ts, key, sxIn = 1) {
+  _single(ts, key, sxIn = 1, mode = "WORDS") {
     const bufAll = this._buf(key);
     if (bufAll.length < 8) return [];
     const events = [];
@@ -928,7 +938,7 @@ export class MotionEngine {
     // circle on chest: open/flat palm or fist orbiting its own centroid.
     // Requires a CLOSED LOOP (net displacement small vs total travel) so a
     // forward push can never register as an orbit.
-    if ((frac("flat") > 0.6 || frac("open") > 0.6 || frac("fist") > 0.6) &&
+    if (mode === "WORDS" && (frac("flat") > 0.6 || frac("open") > 0.6 || frac("fist") > 0.6) &&
         wActDur >= 300 && wActDur <= 2600 && !tyStrong) {
       const pth = this._path(recent, "w");
       let plen = 0;
@@ -981,6 +991,8 @@ export class MotionEngine {
         return events;
       }
     }
+    if (mode !== "WORDS") return events;
+
     // YES : fist nodding up-down
     if (frac("fist") > 0.7) {
       const actNod = this._activeWindow(recent, 0.07, "w");
@@ -1128,11 +1140,11 @@ export class Stabilizer {
 
   update(label) {
     this.progress = 0;
-    if (label === null) {           // hand lost -> arm warm-up
-      this.buf.length = 0;
-      this.cooldown = 0;
-      this.holdAfterCommit = false;
-      this.warm = this.warmupFrames;
+    if (label === null) {
+      // Uncertainty is a missed vote, not hand loss. Age evidence out so
+      // isolated dropouts are tolerated but prolonged uncertainty cannot commit.
+      this.buf.push(null);
+      if (this.buf.length > this.window) this.buf.shift();
       return null;
     }
     if (this.warm > 0) { this.warm--; return null; }
@@ -1143,7 +1155,7 @@ export class Stabilizer {
     // require a fresh hold: the committed label must leave the window first
     if (this.holdAfterCommit) {
       const others =
-        this.buf.filter((l) => l !== this.lastCommitted).length;
+        this.buf.filter((l) => l !== null && l !== this.lastCommitted).length;
       if (others >= Math.max(3, Math.floor(this.window / 2))) {
         this.holdAfterCommit = false;
         this.buf.length = 0;
@@ -1155,17 +1167,17 @@ export class Stabilizer {
 
     const counts = {};
     let total = 0;
-    for (const l of this.buf) { counts[l] = (counts[l] || 0) + 1; total++; }
+    for (const l of this.buf) { if (l === null) continue; counts[l] = (counts[l] || 0) + 1; total++; }
     if (!total) return null;
     const [best, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-    this.progress = clamp(n / this.window, 0, 0.97);
+    this.progress = clamp(n / this.votes, 0, 0.97);
 
     if (this.buf.length >= Math.floor(this.window * 0.75) && n >= this.votes) {
       this.buf.length = 0;
       this.cooldown = this.cooldownMax;
       this.holdAfterCommit = true;
       this.lastCommitted = best;
-      this.progress = 0;
+      this.progress = 1;
       return best;
     }
     return null;
@@ -1191,7 +1203,12 @@ export class Stabilizer {
  *     out.motion     {events, status:{kind,pct,dir}}
  */
 export class ASLEngine {
-  constructor(mode = "LETTERS") {
+  constructor(mode = "LETTERS", options = {}) {
+    const confidence = options.confidence ?? 0.66;
+    if (!Number.isFinite(confidence) || confidence < 0 || confidence > 1) {
+      throw new RangeError('Confidence must be between zero and one.');
+    }
+    this.options = {confidence};
     this.mode = mode;
     this.motion = new MotionEngine();
     this.stab = new Stabilizer();
@@ -1214,7 +1231,9 @@ export class ASLEngine {
     const imgGeoms = [];
     for (const h of hands) {
       const src = h.wl && h.wl.length === 21 ? h.wl : h.lm;
-      shapeGeoms.push(new HandGeom(src, h.handedness));
+      const shape = new HandGeom(src, h.handedness);
+      shape.classifierPoints = h.rawWorld;
+      shapeGeoms.push(shape);
       imgGeoms.push(new HandGeom(h.lm, h.handedness));
     }
     const out = {
@@ -1234,20 +1253,19 @@ export class ASLEngine {
       });
     }
 
-    const mo = this.motion.update(ts, imgGeoms);
-    out.motion.events = mo.events;
+    const mo = this.motion.update(ts, imgGeoms, this.mode);
+    // Character modes must never commit whole-word motion gestures (e.g. a
+    // moving A fist triggering YES). Only J/Z are motion-based letters.
+    out.motion.events = hands.length && this.mode === 'LETTERS'
+      ? mo.events.filter(label => label === 'J' || label === 'Z') : [];
     out.motion.status = this.motion.status;
     out.motion.point = this.motion.point;
     out.motion.moving = this.motion.moving;
     out.motion.shape = this.motion.shapeName || "";
 
-    // Re-arm the decision buffer whenever the hand STOPS moving: after any
-    // gesture/transition the engine demands a fresh deliberate hold before
-    // typing anything ("think before printing").
-    const movingNow = !!this.motion.moving;
-    if (this._prevMoving && !movingNow) this.stab.reset();
-    this._prevMoving = movingNow;
-
+    // Actual hand loss/identity transitions reset history; movement and
+    // confidence dips age the vote window without restarting warm-up.
+    if (!hands.length || mo.resetStatics) this.stab.reset();
 
     // stabilised static reading from the dominant (largest) hand.
     // Gates, in order of strictness:
@@ -1257,7 +1275,7 @@ export class ASLEngine {
     if (shapeGeoms.length && !this.motion.pairZone) {
       const dom = shapeGeoms.reduce((a, b) => (a.S >= b.S ? a : b));
       const r = classifyStatic(dom, this.mode);
-      const ok = r && r.conf >= 0.66 && !mo.suppress.has(r.label);
+      const ok = r && r.conf >= (r.threshold ?? this.options.confidence) && !mo.suppress.has(r.label);
       const calm = ok && !this.motion.moving && !mo.resetStatics;
       out.dominant = {
         label: calm ? r.label : null,
@@ -1266,13 +1284,15 @@ export class ASLEngine {
       };
       const c = this.stab.update(calm ? r.label : null);
       out.stab.progress = this.stab.progress;
+      out.confirmed = c || (calm && this.stab.holdAfterCommit && this.stab.lastCommitted === r.label ? r.label : null);
+      if (out.confirmed) out.stab.progress = 1;
       if (c) out.commits.push(c);
     } else {
       out.dominant = null;
       this.stab.update(null);
     }
 
-    for (const w of mo.events) out.commits.push(w);
+    for (const w of out.motion.events) out.commits.push(w);
     return out;
   }
 }
@@ -1311,23 +1331,6 @@ export const GUIDE_GROUPS = [
     items: [
       ["J", "pinky draws a J in the air"],
       ["Z", "index draws a Z in the air"],
-      ["PLEASE", "open palm circles CLOCKWISE at chest"],
-      ["SORRY", "circle COUNTER-CLOCKWISE (fist/palm)"],
-      ["THANK YOU", "flat hand at chin pushes away"],
-      ["HELLO", "flat hand waves near your head"],
-      ["GOODBYE", "flat hand rocks side-side mid-air"],
-      ["YES", "fist nods up-down"],
-      ["NO", "index+middle tap the thumb twice"],
-    ],
-  },
-  {
-    name: "Two-hand signs",
-    items: [
-      ["NAME", "two H-hands tap tips twice"],
-      ["FRIEND", "hooked index fingers link, hold 1 s"],
-      ["HELP", "fist rises off flat palm"],
-      ["I LOVE YOU", "ILY handshape (one hand)"],
-      ["THUMBS UP", "fist, thumb straight up"],
     ],
   },
 ];

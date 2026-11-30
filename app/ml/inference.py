@@ -63,7 +63,7 @@ def predict_frame(landmarks: np.ndarray, mode: str = "LETTERS"):
 # --------------------------------------------------------------------------- #
 # Sequence (dynamic word / phrase) inference                                   #
 # --------------------------------------------------------------------------- #
-def predict_word(sequence: list):
+def predict_word(sequence: list, model=None, labels=None):
     """Classify a sequence of landmark frames as a dynamic word.
 
     Parameters
@@ -77,21 +77,38 @@ def predict_word(sequence: list):
         ``(label, confidence, word_mode)`` where *word_mode* is ``"MODEL"``
         or ``None``.
     """
-    if len(sequence) != SEQ_LEN:
-        raise ValueError(
-            f"sequence must be {SEQ_LEN} frames of 21 [x,y,z] points"
-        )
+    from app.ml.preprocessing import pad_sequence
 
-    feats = normalize_sequence(np.asarray(sequence, dtype=np.float32))[None, ...]
+    # Some service callers supply (left, right) streams. The FINAL100 model
+    # is single-hand, so select the present hand without changing its input
+    # contract; prefer left when both are present.
+    if isinstance(sequence, tuple) and len(sequence) == 2:
+        left, right = (np.asarray(hand, dtype=np.float32) for hand in sequence)
+        sequence = right if np.allclose(left, 0) and not np.allclose(right, 0) else left
 
-    model, labels = load_word_model()
+    seq_arr = np.asarray(sequence, dtype=np.float32)
+    if seq_arr.size and np.allclose(seq_arr, 0):
+        # No hand is not a meaningful 100-class sequence. Keep this guard in
+        # shared inference so REST and WebSocket paths behave consistently.
+        return None, 0.0, None
+    if seq_arr.shape[0] != SEQ_LEN:
+        # Trim or zero-pad to match training behavior (pad/truncate to 30)
+        seq_arr = pad_sequence(seq_arr, max_len=SEQ_LEN)
+
+    feats = normalize_sequence(seq_arr)[None, ...]
+
+    if model is None or labels is None:
+        model, labels = load_word_model()
     if model is None:
         return None, 0.0, None
 
     probs = model.predict(feats, verbose=0)[0]
     idx = int(np.argmax(probs))
     conf = float(probs[idx])
-    label = str(labels[idx]) if conf >= WORD_CONF_THRESHOLD else None
+    accepted = conf >= WORD_CONF_THRESHOLD or np.isclose(
+        conf, WORD_CONF_THRESHOLD, rtol=0.0, atol=1e-7
+    )
+    label = str(labels[idx]) if accepted else None
     return label, conf, "MODEL"
 
 

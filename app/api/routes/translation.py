@@ -61,7 +61,12 @@ def predict_word_route():
         ), 400
 
     sequence = [_landmarks_to_array(frame) for frame in payload.sequence]
-    label, conf, word_mode = predict_word(sequence)
+    # Match training: use left hand if available else right hand (single hand)
+    # Keep the sequence as a list of frames to match the inference API.
+    left_seq = sequence
+    # If sequence comes as single hand frames, try to detect; but schema is frames
+    # For compatibility, pass as-is (inference will normalize)
+    label, conf, word_mode = predict_word(left_seq)
 
     if word_mode is None:
         return jsonify(error="no word model trained yet"), 503

@@ -52,8 +52,27 @@ def load_static_model():
 
 
 def load_word_model():
-    """Load the dynamic-word LSTM classifier. Returns (model, labels) or (None, None)."""
-    return _load_single(WORD_MODEL_PATH, WORD_LABELS_PATH)
+    """Load the dynamic-word LSTM classifier based on WORD_MODEL_VERSION.
+    Returns (model, labels) or (None, None).
+    """
+    from app.core.config import (
+        WORD_MODEL_VERSION,
+        WORD_MODEL_PATH,
+        WORD_LABELS_PATH,
+        WORD_MODEL_PATH_V4,
+        WORD_LABELS_PATH_V4,
+        WORD_MODEL_PATH_FINAL100,
+        WORD_LABELS_PATH_FINAL100,
+    )
+    if WORD_MODEL_VERSION == "v3_24":
+        return _load_single(WORD_MODEL_PATH, WORD_LABELS_PATH)
+    elif WORD_MODEL_VERSION == "v4_24":
+        return _load_single(WORD_MODEL_PATH_V4, WORD_LABELS_PATH_V4)
+    elif WORD_MODEL_VERSION == "final100":
+        return _load_single(WORD_MODEL_PATH_FINAL100, WORD_LABELS_PATH_FINAL100)
+    else:
+        # fallback to v3_24
+        return _load_single(WORD_MODEL_PATH, WORD_LABELS_PATH)
 
 
 def load_word_model_v4():

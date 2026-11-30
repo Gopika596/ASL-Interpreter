@@ -1,0 +1,14 @@
+numpy>=1.26,<2.0
+opencv-python>=4.9.0
+mediapipe>=1.0.0
+tensorflow>=2.16.1
+pyttsx3>=2.90
+flask>=3.0.0
+flask-cors>=4.0.0
+flask-socketio>=5.3.0
+pydantic>=2.0.0
+gunicorn>=22.0.0
+gevent>=23.9.0
+pytest>=8.0.0
+scikit-learn>=1.4
+pyarrow>=17

@@ -1,0 +1,17 @@
+services:
+  translator:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./ml_pipeline/models:/app/ml_pipeline/models
+    command: gunicorn --worker-class gevent --workers 1 --threads 1 --bind 0.0.0.0:5000 --timeout 120 --graceful-timeout 30 app.main:app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

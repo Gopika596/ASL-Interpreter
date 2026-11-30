@@ -119,10 +119,12 @@ def test_ws_disconnect(sio_realtime):
 # ---------------------------------------------------------------------------
 
 @pytest.fixture
-def sio_realtime_v4(app, socketio):
-    """Socket.IO test client with V4 word model mocked."""
-    app.config["WORD_MODEL_V4"] = _FakeV4Model()
-    app.config["WORD_LABELS_V4"] = WORD_V4_LABELS
+def sio_realtime_v4(app, socketio, monkeypatch):
+    """Socket.IO test client with the configured word predictor mocked."""
+    monkeypatch.setattr(
+        "app.api.websocket.realtime.predict_word",
+        lambda sequence, model=None, labels=None: ("HELLO", 0.95, "MODEL"),
+    )
     namespace = "/ws/realtime"
     test_client = socketio.test_client(app, namespace=namespace)
     yield test_client
@@ -221,4 +223,322 @@ def test_ws_v4_valid_prediction(sio_realtime_v4):
     assert data["label"] == "HELLO"
     assert data["confidence"] == 0.95
     assert data["word_mode"] == "MODEL"
+
+
+def test_ws_v4_preserves_exact_model_label_spelling(sio_realtime_v4, monkeypatch):
+    """The model label crosses WebSocket serialization without rewriting."""
+    sio_realtime_v4.get_received(namespace=NS)
+    monkeypatch.setattr(
+        "app.api.websocket.realtime.predict_word",
+        lambda sequence, model=None, labels=None: ("TEACHER", 0.70, "MODEL"),
+    )
+    sio_realtime_v4.emit("predict_word_v4", _v4_payload(), namespace=NS)
+    events = sio_realtime_v4.get_received(namespace=NS)
+    data = next(event["args"][0] for event in events
+                if event.get("name") == "prediction_word")
+    assert data["label"] == "TEACHER"
+    assert data["confidence"] == 0.7
+
+
+# ---------------------------------------------------------------------------
+# V4 temporal inference — cooldown and zero-frame detection
+# ---------------------------------------------------------------------------
+
+def test_ws_v4_cooldown_blocks_repeated(sio_realtime_v4):
+    """A second predict_word_v4 within cooldown returns an error."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    events = [e for e in received if e["namespace"] == NS]
+    assert len(events) == 1
+    assert events[0]["name"] == "prediction_word"
+
+    # Second call within cooldown should be blocked
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    events2 = [e for e in received2 if e["namespace"] == NS]
+    assert len(events2) >= 1
+    error_events = [e for e in events2 if e.get("name") == "error"]
+    assert len(error_events) >= 1
+    assert "cooldown" in error_events[0]["args"][0]["error"]
+
+
+def test_ws_v4_single_right_hand_is_accepted(sio_realtime_v4, monkeypatch):
+    """An absent left hand is valid when the right hand is present."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    zero_frame = [[0.0, 0.0, 0.0] for _ in range(21)]
+    selected = []
+    def predict(sequence, model=None, labels=None):
+        selected.append(np.asarray(sequence))
+        return "HELLO", 0.95, "MODEL"
+    monkeypatch.setattr("app.api.websocket.realtime.predict_word", predict)
+    payload = {
+        "left": [zero_frame[:] for _ in range(SEQ_LEN)],
+        "right": _v4_payload()["right"],
+    }
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    events = [e for e in received if e["namespace"] == NS]
+    predictions = [e for e in events if e.get("name") == "prediction_word"]
+    assert len(predictions) == 1
+    assert predictions[0]["args"][0]["label"] == "HELLO"
+    assert len(selected) == 1
+    assert np.any(selected[0] != 0)
+
+
+def test_ws_v4_single_left_hand_is_accepted(sio_realtime_v4, monkeypatch):
+    """An absent right hand is valid when the left hand is present."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    zero_frame = [[0.0, 0.0, 0.0] for _ in range(21)]
+    selected = []
+    def predict(sequence, model=None, labels=None):
+        selected.append(np.asarray(sequence))
+        return "HELLO", 0.95, "MODEL"
+    monkeypatch.setattr("app.api.websocket.realtime.predict_word", predict)
+    payload = {
+        "left": _v4_payload()["left"],
+        "right": [zero_frame[:] for _ in range(SEQ_LEN)],
+    }
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    events = [e for e in received if e["namespace"] == NS]
+    predictions = [e for e in events if e.get("name") == "prediction_word"]
+    assert len(predictions) == 1
+    assert predictions[0]["args"][0]["label"] == "HELLO"
+    assert len(selected) == 1
+    assert np.any(selected[0] != 0)
+
+
+def test_ws_v4_uses_startup_cached_model(sio_realtime_v4, app, monkeypatch):
+    """WebSocket predictions reuse the model and labels loaded at startup."""
+    sio_realtime_v4.get_received(namespace=NS)
+    cached_model = object()
+    cached_labels = ["HELLO"]
+    app.config["WORD_MODEL"] = cached_model
+    app.config["WORD_LABELS"] = cached_labels
+    received_args = []
+
+    def predict(sequence, model=None, labels=None):
+        received_args.append((model, labels))
+        return "HELLO", 0.95, "MODEL"
+
+    monkeypatch.setattr("app.api.websocket.realtime.predict_word", predict)
+    sio_realtime_v4.emit("predict_word_v4", _v4_payload(), namespace=NS)
+    events = sio_realtime_v4.get_received(namespace=NS)
+    assert any(event.get("name") == "prediction_word" for event in events)
+    assert received_args == [(cached_model, cached_labels)]
+
+
+def test_ws_v4_both_hands_absent_is_rejected(sio_realtime_v4, monkeypatch):
+    """A sequence with neither hand present emits an error."""
+    sio_realtime_v4.get_received(namespace=NS)
+    calls = []
+    monkeypatch.setattr(
+        "app.api.websocket.realtime.predict_word",
+        lambda *args, **kwargs: calls.append((args, kwargs)),
+    )
+    zero_frame = [[0.0, 0.0, 0.0] for _ in range(21)]
+    zero_sequence = [zero_frame[:] for _ in range(SEQ_LEN)]
+    sio_realtime_v4.emit("predict_word_v4", {
+        "left": zero_sequence,
+        "right": zero_sequence,
+    }, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    events = [e for e in received if e["namespace"] == NS]
+    errors = [e for e in events if e.get("name") == "error"]
+    assert len(errors) == 1
+    assert "both hand sequences are all zeros" in errors[0]["args"][0]["error"]
+    assert not [e for e in events if e.get("name") == "prediction_word"]
+    assert calls == []
+
+
+def test_ws_v4_two_hands_selects_left_hand_for_single_hand_model(
+        sio_realtime_v4, monkeypatch):
+    """With both hands present, the single-hand model gets the selected left hand."""
+    sio_realtime_v4.get_received(namespace=NS)
+    selected = []
+
+    def predict(sequence, model=None, labels=None):
+        selected.append(np.asarray(sequence, dtype=np.float32))
+        return "HELLO", 0.95, "MODEL"
+
+    monkeypatch.setattr("app.api.websocket.realtime.predict_word", predict)
+    left_frame = [[1.0, 2.0, 3.0] for _ in range(21)]
+    right_frame = [[4.0, 5.0, 6.0] for _ in range(21)]
+    payload = {
+        "left": [left_frame[:] for _ in range(SEQ_LEN)],
+        "right": [right_frame[:] for _ in range(SEQ_LEN)],
+    }
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    events = sio_realtime_v4.get_received(namespace=NS)
+    prediction = next(e["args"][0] for e in events
+                      if e.get("name") == "prediction_word")
+    assert prediction["label"] == "HELLO"
+    assert selected[0].shape == (SEQ_LEN, 21, 3)
+    assert np.all(selected[0] == np.asarray(left_frame, dtype=np.float32))
+
+
+def test_ws_v4_disconnect_clears_state(sio_realtime_v4):
+    """Disconnecting clears per-client cooldown state."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    sio_realtime_v4.disconnect(namespace=NS)
+    assert not sio_realtime_v4.is_connected(NS)
+
+
+# ---------------------------------------------------------------------------
+# V4 temporal inference — error/disconnect does not block predictions
+# ---------------------------------------------------------------------------
+
+def test_ws_v4_error_does_not_block_subsequent(sio_realtime_v4):
+    """An error event does not block subsequent predictions."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    # First, trigger a cooldown error
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    # Second call within cooldown returns error
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    error_events = [e for e in received2 if e.get("name") == "error"]
+    assert len(error_events) >= 1
+
+    # After cooldown expires, a new prediction should work
+    import time
+    time.sleep(2.1)
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received3 = sio_realtime_v4.get_received(namespace=NS)
+    events3 = [e for e in received3 if e["namespace"] == NS]
+    prediction_events = [e for e in events3 if e.get("name") == "prediction_word"]
+    assert len(prediction_events) >= 1
+
+
+def test_ws_v4_disconnect_does_not_block_subsequent(sio_realtime_v4):
+    """Disconnect and reconnect does not block subsequent predictions."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    # Disconnect
+    sio_realtime_v4.disconnect(namespace=NS)
+    assert not sio_realtime_v4.is_connected(NS)
+
+    # Reconnect
+    sio_realtime_v4.connect(namespace=NS)
+    assert sio_realtime_v4.is_connected(NS)
+
+    # New prediction should work after reconnect
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    events2 = [e for e in received2 if e["namespace"] == NS]
+    prediction_events = [e for e in events2 if e.get("name") == "prediction_word"]
+    assert len(prediction_events) >= 1
+
+
+# ---------------------------------------------------------------------------
+# V4 temporal inference — cooldown prevents rapid-fire predictions
+# ---------------------------------------------------------------------------
+
+def test_ws_v4_cooldown_prevents_rapid_fire(sio_realtime_v4):
+    """After a prediction, the cooldown prevents a second prediction
+    from being processed until the cooldown expires."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    # Second call within cooldown should be blocked
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    events2 = [e for e in received2 if e["namespace"] == NS]
+    error_events = [e for e in events2 if e.get("name") == "error"]
+    assert len(error_events) >= 1
+    assert "cooldown" in error_events[0]["args"][0]["error"]
+
+
+def test_ws_v4_cooldown_expires_after_timeout(sio_realtime_v4):
+    """After cooldown expires, a new prediction is accepted."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    # Wait for cooldown to expire
+    import time
+    time.sleep(2.1)
+
+    # New prediction should work
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    events2 = [e for e in received2 if e["namespace"] == NS]
+    prediction_events = [e for e in events2 if e.get("name") == "prediction_word"]
+    assert len(prediction_events) >= 1
+
+
+def test_ws_v4_disconnect_clears_cooldown(sio_realtime_v4):
+    """Disconnect clears the cooldown so predictions work after reconnect."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    payload = _v4_payload()
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    assert len([e for e in received if e.get("name") == "prediction_word"]) == 1
+
+    # Disconnect
+    sio_realtime_v4.disconnect(namespace=NS)
+    assert not sio_realtime_v4.is_connected(NS)
+
+    # Reconnect
+    sio_realtime_v4.connect(namespace=NS)
+    assert sio_realtime_v4.is_connected(NS)
+
+    # Cooldown should be cleared; prediction should work immediately
+    sio_realtime_v4.emit("predict_word_v4", payload, namespace=NS)
+    received2 = sio_realtime_v4.get_received(namespace=NS)
+    events2 = [e for e in received2 if e["namespace"] == NS]
+    prediction_events = [e for e in events2 if e.get("name") == "prediction_word"]
+    assert len(prediction_events) >= 1
+
+
+# ---------------------------------------------------------------------------
+# WebSocket — error message does not leak implementation details
+# ---------------------------------------------------------------------------
+
+def test_ws_error_message_no_leak(sio_realtime_v4):
+    """WebSocket error responses must not contain internal implementation
+    details such as exception messages or stack traces."""
+    sio_realtime_v4.get_received(namespace=NS)
+
+    # Send a malformed payload that would trigger a ValueError
+    sio_realtime_v4.emit("predict_word_v4", "not_a_dict", namespace=NS)
+    received = sio_realtime_v4.get_received(namespace=NS)
+    events = [e for e in received if e["namespace"] == NS]
+    error_events = [e for e in events if e.get("name") == "error"]
+
+    if error_events:
+        error_msg = error_events[0]["args"][0]["error"]
+        # Error message must not contain Python internals
+        assert "ValueError" not in error_msg
+        assert "Traceback" not in error_msg
+        assert "File" not in error_msg
+        assert "line " not in error_msg
 

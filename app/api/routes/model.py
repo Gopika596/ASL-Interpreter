@@ -9,7 +9,9 @@ from __future__ import annotations
 import glob
 import os
 
-from flask import Blueprint, jsonify, request
+from app.utils.presentation import PRESENTATION_WORDS, visible_sign
+
+from flask import Blueprint, current_app, has_app_context, jsonify, request
 
 from app.core.config import (
     COMMIT_VOTES,
@@ -23,6 +25,7 @@ from app.core.config import (
     WORD_COMMIT_VOTES,
     WORD_CONF_THRESHOLD,
     WORD_COOLDOWN_FRAMES,
+    WORD_MODEL_VERSION,
     WORD_SMOOTH_WINDOW,
 )
 from app.core.logging import get_logger
@@ -46,14 +49,36 @@ def status():
     """Runtime configuration + model availability."""
     from app.services.translation_service import TranslationService
 
-    svc = TranslationService()
+    active_word_model = None
+    active_word_labels = None
+    if has_app_context():
+        active_word_model = current_app.config.get("WORD_MODEL")
+        active_word_labels = current_app.config.get("WORD_LABELS")
+
+    if active_word_model is not None:
+        active_word_model_loaded = True
+        words = list(active_word_labels or [])
+        word_mode = "MODEL"
+        active_word_labels_count = len(words)
+        svc = TranslationService()
+        static_model = current_app.config.get("STATIC_MODEL") if has_app_context() else None
+        svc._model = static_model
+        mode = svc.model_mode
+    else:
+        svc = TranslationService()
+        mode = svc.model_mode
+        words = list(svc.supported_words)
+        word_mode = svc.word_mode
+        active_word_model_loaded = False
+        active_word_labels_count = len(words)
+
     return jsonify(
-        mode=svc.model_mode,
-        labels=RULE_LETTERS + RULE_NUMBERS + RULE_EXTRA,
-        letter_labels=RULE_LETTERS,
+        mode=mode,
+        labels=list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + RULE_NUMBERS,
+        letter_labels=list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
         number_labels=RULE_NUMBERS,
-        word_mode=svc.word_mode,
-        words=svc.supported_words,
+        word_mode=word_mode,
+        words=[w for w in words if w in PRESENTATION_WORDS],
         seq_len=SEQ_LEN,
         word_conf_threshold=WORD_CONF_THRESHOLD,
         word_smooth_window=WORD_SMOOTH_WINDOW,
@@ -63,6 +88,9 @@ def status():
         smooth_window=SMOOTH_WINDOW,
         commit_votes=COMMIT_VOTES,
         cooldown_frames=COOLDOWN_FRAMES,
+        active_word_model_version=WORD_MODEL_VERSION,
+        active_word_model_loaded=active_word_model_loaded,
+        active_word_model_labels_count=active_word_labels_count,
     )
 
 
@@ -72,25 +100,47 @@ def dictionary():
     q = (request.args.get("q") or "").strip()
     if q:
         # Filter in memory if DB not yet initialised
-        filtered = [
-            s for s in _fallback_dictionary()
-            if q.lower() in s["label"].lower()
-            or q.lower() in s["how"].lower()
-            or q.lower() in s["category"].lower()
-        ]
+        filtered = []
+        for s in _fallback_dictionary():
+            # support both schemas
+            how = s.get("how") or s.get("howto") or ""
+            if (
+                q.lower() in s.get("label", "").lower()
+                or q.lower() in how.lower()
+                or q.lower() in s.get("category", "").lower()
+            ):
+                filtered.append(s)
         return jsonify(count=len(filtered), signs=filtered)
 
     try:
         signs = search_signs(q)
+        # Normalize to include 'how' for frontend compatibility
+        normalized = []
+        for s in signs:
+            # Existing databases may still contain removed dictionary entries.
+            if not visible_sign(s.get("label")):
+                continue
+            normalized.append({
+                "label": s.get("label"),
+                "category": s.get("category"),
+                "how": s.get("howto") or s.get("how") or "",
+            })
+        signs = normalized
     except Exception:
-        signs = _fallback_dictionary()
+        signs = []
+        for s in _fallback_dictionary():
+            signs.append({
+                "label": s.get("label"),
+                "category": s.get("category"),
+                "how": s.get("how") or s.get("howto") or "",
+            })
     return jsonify(count=len(signs), signs=signs)
 
 
 def _fallback_dictionary():
     """Return sign dict from code if the DB query fails."""
     from app.models.schemas import DICTIONARY
-    return [dict(s) for s in DICTIONARY]
+    return [dict(s) for s in DICTIONARY if visible_sign(s.get("label"))]
 
 
 @model_bp.get("/dataset_status")

@@ -1,0 +1,41 @@
+{
+  "purpose": "Exact local presentation artifacts; no redistribution grant implied",
+  "assets": {
+    "frontend/models/static_classifier.json": {
+      "sha256": "311f467609af247bd29df4fba803c7b80b3d5a16429a958d46706033369e2615",
+      "bytes": 2358577
+    },
+    "ml_pipeline/models/holistic_upgrade/model.keras": {
+      "sha256": "0cb5265305f12cc7e426627c1115294629bfa15edbdd0335a15a69d6fd1ed16f",
+      "bytes": 992185
+    },
+    "ml_pipeline/models/holistic_upgrade/metadata.json": {
+      "sha256": "e5742ec6a727be782d34e778810366fadc1354dcf3f9eb648a331fd8d80301e5",
+      "bytes": 36199
+    },
+    "ml_pipeline/models/holistic_upgrade/top10.keras": {
+      "sha256": "9d82d00baa395e2f87dca996c200d03514561f3959a10f0da3ddabc01867134f",
+      "bytes": 330909
+    },
+    "ml_pipeline/models/holistic_upgrade/top10_metadata.json": {
+      "sha256": "98d14acda389650e0ed5e32a8b6ad51926c886ae43b46e30725ac5ab21b2fabd",
+      "bytes": 17362
+    },
+    "ml_pipeline/models/final100/word_model.keras": {
+      "sha256": "0570e8fff2f2ddb92430d621d303da3e1c0b634d13a5204cc26946025cefde4a",
+      "bytes": 2952369
+    },
+    "ml_pipeline/models/final100/word_labels.json": {
+      "sha256": "cf6677a3bb5b33a50a00220258c9db878d4e8dfa37549b8fee16a6e4bcb58b85",
+      "bytes": 1193
+    },
+    "app/ml/hand_landmarker.task": {
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "bytes": 7819105
+    },
+    "app/ml/pose_landmarker.task": {
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "bytes": 5777746
+    }
+  }
+}

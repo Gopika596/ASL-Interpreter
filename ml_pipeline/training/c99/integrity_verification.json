@@ -1,0 +1,241 @@
+{
+  "protected_files_checked": 13182,
+  "modified_count": 1,
+  "missing_count": 2937,
+  "added_unexpected_count": 316,
+  "modified": [
+    "processed:ml_pipeline/datasets/processed/exp_100/manifest.json"
+  ],
+  "missing": [
+    "models:ml_pipeline/models/exp_99/checkpoints/v1_official_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v1_official_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v2_official_noaug_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v2_official_noaug_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v3_official_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v3_official_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v4_aux_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v4_aux_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v5_aux_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v5_aux_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v6_official_small_s42.keras",
+    "models:ml_pipeline/models/exp_99/checkpoints/v6_official_small_s7.keras",
+    "models:ml_pipeline/models/exp_99/confusion_matrix.csv",
+    "models:ml_pipeline/models/exp_99/curves.csv",
+    "models:ml_pipeline/models/exp_99/curves_selected.csv",
+    "models:ml_pipeline/models/exp_99/evaluation_results.json",
+    "models:ml_pipeline/models/exp_99/selected_config.json",
+    "models:ml_pipeline/models/exp_99/split_coverage_audit.json",
+    "models:ml_pipeline/models/exp_99/sweep_results.json",
+    "models:ml_pipeline/models/exp_99/word_labels.json",
+    "models:ml_pipeline/models/exp_99/word_model.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v1_official_jitter_s42.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v1_official_jitter_s7.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v3_official_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/exp_99_control93/checkpoints/v3_official_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/exp_99_control93/confusion_matrix.csv",
+    "models:ml_pipeline/models/exp_99_control93/curves.csv",
+    "models:ml_pipeline/models/exp_99_control93/curves_selected.csv",
+    "models:ml_pipeline/models/exp_99_control93/evaluation_results.json",
+    "models:ml_pipeline/models/exp_99_control93/selected_config.json",
+    "models:ml_pipeline/models/exp_99_control93/sweep_results.json",
+    "models:ml_pipeline/models/exp_99_control93/word_labels.json",
+    "models:ml_pipeline/models/exp_99_control93/word_model.keras",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_asldeafined_01463_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_asldeafined_01464_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_aslu_01468_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_aslu_01469_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_scott_01467_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_signschool_01462_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_spreadthesign_01460_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/AGAIN_startasl_01461_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/BAD_aslbrick_69219_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/BAD_asldeafined_04715_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/BAD_aslu_04720_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/BAD_signschool_04713_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/BAD_spreadthesign_04708_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/BATHROOM_asldeafined_05300_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/BATHROOM_aslu_05304_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/BATHROOM_aslu_05305_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/BATHROOM_aslu_05307_1.npy"
+  ],
+  "added_unexpected": [
+    "models:ml_pipeline/models/final100/checkpoints/v1_official_jitter_s42.keras",
+    "models:ml_pipeline/models/final100/checkpoints/v1_official_jitter_s7.keras",
+    "models:ml_pipeline/models/final100/checkpoints/v2_official_noaug_s42.keras",
+    "models:ml_pipeline/models/final100/checkpoints/v2_official_noaug_s7.keras",
+    "models:ml_pipeline/models/final100/checkpoints/v3_official_sqrtweights_s42.keras",
+    "models:ml_pipeline/models/final100/checkpoints/v3_official_sqrtweights_s7.keras",
+    "models:ml_pipeline/models/final100/confusion_matrix.csv",
+    "models:ml_pipeline/models/final100/curves.csv",
+    "models:ml_pipeline/models/final100/curves_selected.csv",
+    "models:ml_pipeline/models/final100/evaluation_results.json",
+    "models:ml_pipeline/models/final100/nurse_acquisition_progress.json",
+    "models:ml_pipeline/models/final100/nurse_acquisition_summary.json",
+    "models:ml_pipeline/models/final100/nurse_label_review_log.json",
+    "models:ml_pipeline/models/final100/nurse_msasl_probe.json",
+    "models:ml_pipeline/models/final100/selected_config.json",
+    "models:ml_pipeline/models/final100/sweep_results.json",
+    "models:ml_pipeline/models/final100/word_labels.json",
+    "models:ml_pipeline/models/final100/word_model.keras",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/NURSE/test_000032_c071.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/NURSE/test_000234_c071.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/NURSE/test_002693_c071.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/PLEASE/test_002025_c047.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/PLEASE/test_002286_c047.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/PLEASE/test_003400_c047.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/PLEASE/test_003401_c047.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/PLEASE/test_004021_c047.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/RIGHT/test_000566_c094.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/RIGHT/test_001469_c094.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/RIGHT/test_001470_c094.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/RIGHT/test_002788_c094.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/RIGHT/test_003576_c094.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/WATER/test_002674_c048.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/WATER/test_003855_c048.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/WHO/test_003598_c069.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/test/official/WHO/test_004032_c069.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_asldeafined_01463_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_asldeafined_01464_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_aslu_01468_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_aslu_01469_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_scott_01467_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_signschool_01462_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_spreadthesign_01460_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/AGAIN/aux_AGAIN_startasl_01461_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/aux_BAD_aslbrick_69219_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/aux_BAD_asldeafined_04715_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/aux_BAD_aslu_04720_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/aux_BAD_signschool_04713_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BAD/aux_BAD_spreadthesign_04708_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/aux_BATHROOM_asldeafined_05300_1.npy",
+    "processed:ml_pipeline/datasets/processed/exp_100/train/auxiliary/BATHROOM/aux_BATHROOM_aslu_05304_1.npy"
+  ],
+  "prior_trees": {
+    "ml_pipeline/models/exp_16": {
+      "files": 4,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_24": {
+      "files": 27,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_16": {
+      "files": 586,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_24": {
+      "files": 772,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/northtexas_day4": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/northtexas_day4": {
+      "files": 12,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day4": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY3": {
+      "files": 1,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY4": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day5": {
+      "files": 7,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day5": {
+      "files": 56,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day5": {
+      "files": 35,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day5": {
+      "files": 24,
+      "unchanged": true
+    },
+    "ml_pipeline/training/c99": {
+      "files": 14,
+      "unchanged": true
+    },
+    "ml_pipeline/training/five": {
+      "files": 14,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY5": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/acquisition_day6": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/acquisition_day6": {
+      "files": 170,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/acquisition_day6": {
+      "files": 150,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day6": {
+      "files": 29,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY6": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_28": {
+      "files": 34,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_100": {
+      "files": 6,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_28": {
+      "files": 907,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_100": {
+      "files": 1414,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day7": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY7": {
+      "files": 1,
+      "unchanged": true
+    },
+    "ml_pipeline/models/five_classes": {
+      "files": 6,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/five_classes": {
+      "files": 37,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/five_classes": {
+      "files": 44,
+      "unchanged": true
+    },
+    "docs/RESTORE_FIVE": {
+      "files": 1,
+      "unchanged": true
+    }
+  },
+  "all_prior_trees_unchanged": true,
+  "pass": false
+}

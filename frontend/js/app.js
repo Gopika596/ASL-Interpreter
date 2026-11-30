@@ -11,7 +11,6 @@ import { $, state, video } from "./state.js";
 import { initLandmarker } from "./hand_tracking.js";
 import { startCamera, sizeCanvas, showRetry, cameraErrorMessage } from "./camera.js";
 import {
-    renderGuide,
     loadDatasetStatus,
     openDict,
     renderDict,
@@ -19,13 +18,15 @@ import {
 import { setMode, toggleMode } from "./translator.js";
 import { updateSentenceUI, commit, loop } from "./translator.js";
 import { speak } from "./speech.js";
+import {loadStaticClassifier} from './static_classifier.js';
+import {initHolistic} from './holistic_live.js';
 
 const dictPanel = $("dictPanel");
 const dictSearch = $("#dictSearch");
 const dictClose = $("#dictClose");
 
 async function init() {
-    renderGuide();
+    $("camStatus").textContent='Starting camera and recognition models…';
     setMode("LETTERS");
 
     // Fetch server status (model mode, word vocab, thresholds)
@@ -37,28 +38,13 @@ async function init() {
 
     // Update word badge
     const wordBadge = $("#wordBadge");
-    const wordSection = $("#wordSection");
-    const wordList = $("#wordList");
-    if (state.cfg && state.cfg.word_mode === "MODEL") {
-        wordBadge.textContent = "WORDS: " + (state.cfg.words?.length || 0);
-        wordBadge.className = "badge word-on";
-        wordSection.style.display = "";
-        wordList.innerHTML =
-            (state.cfg.words || [])
-                .map((w) => `<span class="chip">${w}</span>`).join("") +
-            `<p class="hint">Perform a trained word sign; it is added to the sentence automatically.</p>`;
-    } else {
-        wordBadge.textContent = "WORDS: rules";
-        wordBadge.className = "badge";
-        wordList.innerHTML =
-            `<p class="hint">Built-in motion + two-hand words are always active.
-             Train the LSTM for more:
-             <code>py main.py collect --word HELLO</code> &rarr;
-             <code>py main.py train</code>.</p>`;
-    }
+    wordBadge.textContent = state.cfg?.word_mode === 'MODEL' ? 'WORDS: ' + (state.cfg.words?.length || 0) : 'WORDS: rules';
+    wordBadge.className = state.cfg?.word_mode === 'MODEL' ? 'badge word-on' : 'badge';
 
     // Initialise MediaPipe HandLandmarker
     state.landmarker = await initLandmarker();
+    await loadStaticClassifier().catch(error=>console.warn('Static classifier unavailable',error));
+    await initHolistic().catch(error=>console.warn('Holistic model unavailable',error));
 
     // Start camera
     const stream = await startCamera();

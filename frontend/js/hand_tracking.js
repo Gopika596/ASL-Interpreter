@@ -29,6 +29,7 @@ export async function initLandmarker() {
         runningMode: "VIDEO",
         numHands: 2,
         minHandDetectionConfidence: 0.6,
+        minHandPresenceConfidence: 0.5,
         minTrackingConfidence: 0.5,
     });
     return state.landmarker;
@@ -57,9 +58,16 @@ export function detectHands(ts) {
         });
     }
 
+    // A returning hand must not inherit the previous pose's smoothing history.
+    const present = new Set(raw.map(h => h.handedness));
+    for (const side of ['Left','Right']) if (!present.has(side)) {
+        emaMap.delete(side); emaMap.delete(side + '_w');
+    }
     // Smooth image coords (motion paths) and world coords (shape math)
     return raw.map((h) => ({
         handedness: h.handedness,
+        rawLm: h.lm,
+        rawWorld: h.wl,
         lm: emaSmooth(h.lm, emaMap, h.handedness),
         wl: h.wl ? emaSmooth(h.wl, emaMap, h.handedness + "_w") : null,
     }));

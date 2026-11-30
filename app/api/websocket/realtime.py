@@ -7,12 +7,15 @@ does not support upgrade).
 """
 from __future__ import annotations
 
-from flask import Blueprint, current_app, has_app_context, request
+import time
+
+import numpy as np
+from flask import Blueprint, current_app, request
 from flask_socketio import emit, join_room
 
 from app.core.config import SEQ_LEN
 from app.core.logging import get_logger
-from app.ml.inference import predict_frame, predict_word_v4
+from app.ml.inference import predict_frame, predict_word
 
 logger = get_logger(__name__)
 
@@ -21,6 +24,11 @@ realtime_bp = Blueprint("realtime", __name__)
 # SocketIO instance is created in app/main.py and injected here.
 _socketio = None
 
+# Per-client state: {sid: {"last_prediction": float, "cooldown_until": float}}
+_client_state: dict[str, dict] = {}
+
+COOLDOWN_SECONDS = 2.0
+
 
 def init_socketio(socketio):
     """Store the SocketIO instance so event handlers can emit."""
@@ -28,10 +36,23 @@ def init_socketio(socketio):
     _socketio = socketio
 
 
+def _is_all_zero_sequence(frames):
+    """Return True if every valid frame in the sequence is all-zero.
+
+    Frames with wrong shape are treated as non-zero (validation will
+    catch them separately).
+    """
+    for frame in frames:
+        arr = np.asarray(frame, dtype=np.float32)
+        if arr.shape != (21, 3):
+            return False
+        if not np.allclose(arr, 0):
+            return False
+    return True
+
+
 def _parse_v4_sequences(data):
     """Validate raw two-hand landmarks before authoritative V4 preprocessing."""
-    import numpy as np
-
     if not isinstance(data, dict):
         raise ValueError("payload must be an object")
     parsed = {}
@@ -51,12 +72,24 @@ def _parse_v4_sequences(data):
     return parsed["left"], parsed["right"]
 
 
-def _predict_v4_payload(data):
-    """Validate a V4 payload and route it through the existing V4 predictor."""
-    left, right = _parse_v4_sequences(data)
-    cached_model = current_app.config.get("WORD_MODEL_V4") if has_app_context() else None
-    cached_labels = current_app.config.get("WORD_LABELS_V4") if has_app_context() else None
-    return predict_word_v4(left, right, model=cached_model, labels=cached_labels)
+def _check_cooldown(sid):
+    """Return True if the client is still in cooldown. False otherwise."""
+    now = time.time()
+    state = _client_state.get(sid)
+    if state and state.get("cooldown_until", 0) > now:
+        return True
+    return False
+
+
+def _set_cooldown(sid):
+    """Set cooldown for the client."""
+    _client_state[sid] = {"cooldown_until": time.time() + COOLDOWN_SECONDS}
+
+
+def _cleanup_client(sid):
+    """Remove per-client state on disconnect."""
+    _client_state.pop(sid, None)
+
 
 
 def register_websocket(app, socketio):
@@ -65,20 +98,21 @@ def register_websocket(app, socketio):
     @socketio.on("connect", namespace="/ws/realtime")
     def ws_connect():
         join_room("realtime")
-        logger.info("WebSocket client connected: %s", request.sid)
+        sid = getattr(request, "sid", None) or "unknown"
+        logger.info("WebSocket client connected: %s", sid)
+        _client_state[sid] = {"cooldown_until": 0}
         emit("status", {"connected": True}, namespace="/ws/realtime")
 
     @socketio.on("disconnect", namespace="/ws/realtime")
     def ws_disconnect():
-        logger.info("WebSocket client disconnected: %s", request.sid)
+        sid = getattr(request, "sid", None)
+        if sid:
+            logger.info("WebSocket client disconnected: %s", sid)
+            _cleanup_client(sid)
 
     @socketio.on("predict", namespace="/ws/realtime")
     def ws_predict(data):
         """Receive landmarks, return prediction via WebSocket."""
-        from app.ml.inference import predict_frame
-
-        import numpy as np
-
         landmarks = data.get("landmarks")
         if not landmarks or len(landmarks) != 21:
             emit("error", {"error": "landmarks must be 21 points"},
@@ -98,12 +132,60 @@ def register_websocket(app, socketio):
 
     @socketio.on("predict_word_v4", namespace="/ws/realtime")
     def ws_predict_word_v4(data):
-        """Receive two-hand landmarks and return a V4 word prediction."""
+        """Receive two-hand landmarks and return a word prediction using the left hand."""
+        sid = getattr(request, "sid", None)
+        if not sid:
+            return
+
+        # Check cooldown
+        if _check_cooldown(sid):
+            emit("error", {"error": "prediction cooldown active"},
+                 namespace="/ws/realtime")
+            return
+
+        # Arm the cooldown for every accepted request
+        _set_cooldown(sid)
+
         try:
-            label, conf, word_mode = _predict_v4_payload(data)
+            left, right = _parse_v4_sequences(data)
         except (TypeError, ValueError) as exc:
             emit("error", {"error": str(exc)}, namespace="/ws/realtime")
             return
+
+        # A zero sequence means that hand is absent. Single-hand signs are
+        # valid, so reject only when neither tracked hand has any landmarks.
+        if _is_all_zero_sequence(left) and _is_all_zero_sequence(right):
+            emit("error", {"error": "both hand sequences are all zeros — no hand detected"},
+                 namespace="/ws/realtime")
+            return
+
+        try:
+            left_seq = np.asarray(left, dtype=np.float32)
+            right_seq = np.asarray(right, dtype=np.float32)
+            if left_seq.shape != (SEQ_LEN, 21, 3):
+                emit("error", {"error": "left sequence shape mismatch"}, namespace="/ws/realtime")
+                return
+            if right_seq.shape != (SEQ_LEN, 21, 3):
+                emit("error", {"error": "right sequence shape mismatch"}, namespace="/ws/realtime")
+                return
+            # Use left hand if available, else right hand (to match single-hand training)
+            if np.allclose(left_seq, 0) and not np.allclose(right_seq, 0):
+                seq_to_use = right_seq
+            else:
+                seq_to_use = left_seq
+            # Convert to list of frames for compatibility
+            seq_list = [seq_to_use[i] for i in range(seq_to_use.shape[0])]
+            label, conf, word_mode = predict_word(
+                seq_list,
+                model=current_app.config.get("WORD_MODEL"),
+                labels=current_app.config.get("WORD_LABELS"),
+            )
+        except Exception:
+            logger.warning("[ws] word prediction failed for sid %s", sid,
+                           exc_info=True)
+            emit("error", {"error": "prediction failed"}, namespace="/ws/realtime")
+            return
+
         emit("prediction_word", {
             "label": label,
             "confidence": round(conf, 4) if conf is not None else 0.0,

@@ -252,7 +252,7 @@ fetch_err.log
 server_out.log
 server_err.log
 
-# Misc
+# Misc temporary files
 .nul
 err.txt
 err2.txt
@@ -264,26 +264,238 @@ fix_indent.py
 analyze_clips.py
 analyze_data.py
 pyproject.toml
-requirements.txt
-Dockerfile
-docker-compose.yml
-docs/
-scripts/
-legacy/
-Microsoft/
 
-nul
-*.backup
-*.bak
+# Python artifacts
+__pypackages__/
+.cpython-*/
+.pyre/
+.mypy_cache/
+.dmypy.json
+.dmypy.cmd
+.pyre/
 
-# Misc temporary files
-fetch_err.txt
-fetch_out.txt
-fetch_log.txt
-err.txt
-err2.txt
-out.txt
-out2.txt
-Continue
-*.backup
-*.bak
+# Typeshed
+stubs
+
+# Cython debug symbols
+cython_debug
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mkdocs
+/site
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# mypy
+.mypy_cache/
+.dmypy.json
+.dmypy.cmd
+
+# Firebase
+firebase-debug.log
+
+# Jupyter
+.ipynb_checkpoints
+
+# Translations
+*.mo
+*.pot
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Sphinx
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+
+# SDKMAN
+.sdkman
+
+# Directory for tooling logs
+*.log
+*.out
+*.err
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*~
+
+# Data
+data/msasl_clips/
+data/*.sqlite
+ml_pipeline/datasets/raw/*
+!ml_pipeline/datasets/raw/.gitkeep
+ml_pipeline/datasets/processed/*
+!ml_pipeline/datasets/processed/.gitkeep
+
+# Index backups
+index.html.backup
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lk
+
+# Linux
+*~
+*.tmp
+
+# Apple
+.DS_Store
+._.DS_Store
+_.DS_Store
+.DS_Store?
+.appex
+*.app
+*.ipa
+*.plist
+*.ppf
+*.pbxproj
+*.xcworkspace
+*.xcodeproj
+*.xcshareddata
+*.xcschemes
+*.xccheckout
+
+# Android
+.android/
+.apt_generated/
+.cxxflags
+.dmtrace
+.externalNativeBuild/
+.generated/
+.gradle/
+.helpers/
+.jni/
+.lint/
+.lintTmp/
+.res/
+.resValues/
+.src/
+.tests/
+.tmp/
+.build/
+.cmake/
+
+# Terraform
+.terraform
+.terraform.lock.hcl
+
+# Poetry
+poetry.lock
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Docker
+# Dockerfile, docker-compose.yml and requirements.txt are deliberately NOT
+# ignored: the Dockerfile COPYs requirements.txt, so a container build from a
+# clean clone fails at the first COPY if these are not tracked.
+
+
+# Local research and presentation artifacts: preserve locally, never upload datasets.
+/results/
+/results_day1/
+/data/
+/temp_datasets*/
+/_*frames*/
+/_nurse*/
+/tmp_rgb_model/
+/ml_pipeline/models/*/
+/frontend/models/
+/models/
+/ml_pipeline/datasets/external/
+/ml_pipeline/datasets/*.csv
+/ml_pipeline/datasets/*.png
+*.npy
+*.npz
+*.parquet
+*.keras
+*.h5
+*.pt
+*.onnx
+*.mp4
+*.avi
+*.mov
+*.zip
+*.sqlite*
+*.bak*
+*.backup*
+*.docx
+# Root-level exploratory files; maintained Python code lives in app/, scripts/, tests/.
+/*.py
+/*.txt
+!/requirements.txt
+/*.html
+/*.json
+/DAY*.md
+/ERROR_ANALYSIS_REPORT.md
+/popsign*
+/module1_answers.md
+/Continue
+/nul
+/Microsoft/
+/asl_studio/
+/.kilo/
+/.qodo/
+/_*/
+!pyproject.toml
+!signlang.code-workspace
+
+# Exported TensorFlow checkpoints and downloaded executables
+saved_model/
+*.pb
+*.ckpt*
+*.index
+*.data-*-of-*
+*.exe
+*.dll
+*.tflite
+*.task
+# Already tracked hand_landmarker.task stays tracked; review its upstream terms.
+
+# Keep the public documentation focused; preserve research logs locally.
+/docs/*
+!/docs/runtime_assets.json
+!/docs/MODEL_CARD.md
+!/docs/PRESENTATION_SCOPE_2026-11-30.md
+!/docs/UPGRADE_SOURCE_STATUS_2026-11-18.md
+!/docs/LIVE_ACCURACY_AUDIT_2026-11-17.md
+!/docs/PRESENTATION_RULES_2026-11-17.md
+!/docs/HOLD_FIX_2026-11-30.md
+!/docs/WORD_GATE_FIX_2026-11-30.md
+!/docs/REPOSITORY_CLEANUP_2026-11-30.md
+/legacy/artifacts/
+/legacy/scripts/*.txt

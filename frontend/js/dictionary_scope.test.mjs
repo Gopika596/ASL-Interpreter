@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import * as words from './word_output.js';
+const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',classList:{add(){}}});return nodes.get(id);};
+const signs=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',...words.PRESENTATION_WORDS,'BIRD','PLEASE','NAME','THUMBS UP'].map(label=>({label,how:'instruction',category:label.length===1?'Letters':'Words'}));
+const ctx=vm.createContext({fetch:async()=>({json:async()=>({signs})})});
+const modules={'./state.js':{$},'./word_output.js':words,'./asl_engine.js':{ASLEngine:class{},GUIDE_GROUPS:[]}};
+const m=new vm.SourceTextModule(fs.readFileSync(new URL('./ui.js',import.meta.url),'utf8'),{context:ctx});
+await m.link(spec=>new vm.SyntheticModule(Object.keys(modules[spec]),function(){for(const [k,v] of Object.entries(modules[spec]))this.setExport(k,v);},{context:ctx}));
+await m.evaluate();await m.namespace.openDict();
+const html=$('dictList').innerHTML;
+assert.equal((html.match(/class="dict-item"/g)||[]).length,40);
+for(const removed of ['BIRD','PLEASE','NAME','THUMBS UP'])assert.ok(!html.includes(`<b>${removed}</b>`));
+console.log('Browser dictionary shows exactly 40 entries even with an outdated server response.');

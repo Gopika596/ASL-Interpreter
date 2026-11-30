@@ -1,0 +1,1 @@
+"""AI-based Real-Time ASL Sign Language Translator - core package."""

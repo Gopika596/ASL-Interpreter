@@ -365,10 +365,12 @@ main#container {
 .gesture-card { padding: 22px; }
 .gesture-card h2 { margin-top: 7px; }
 #currentSign { min-height: 72px; display: flex; align-items: center; font: 800 48px "Orbitron", sans-serif; color: var(--cyan); text-shadow: var(--glow); }
+#currentSign.status { font-size: clamp(20px, 3vw, 30px); color: var(--muted); text-shadow: none; }
 .confidence-line { display: flex; justify-content: space-between; color: var(--muted); font: 11px "Share Tech Mono", monospace; margin: 8px 0 6px; }
 .gesture-card .conf-bar { display: block; width: 100%; }
 .motion-card #motionText { color: var(--amber); font: 12px "Share Tech Mono", monospace; }
 .word-card #currentWord { min-height: 42px; padding-top: 8px; font: 800 28px "Orbitron", sans-serif; color: var(--teal); }
+.word-card #currentWord.status { font-size: 17px; color: var(--muted); }
 .conversation-card textarea { display: block; min-height: 112px; margin: 14px 0 12px; }
 .btn-grid { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
 .btn-grid button:last-child { grid-column: 1 / -1; }

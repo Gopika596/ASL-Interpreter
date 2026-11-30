@@ -165,3 +165,62 @@ def test_normalize_sequence_v4_none_both():
     assert np.allclose(out[:, 63:126], 0)    # right_norm
     assert np.allclose(out[:, 126:189], 0)   # left_delta
     assert np.allclose(out[:, 189:], 0)      # right_delta
+
+
+# ---------------------------------------------------------------------------
+# V4 temporal inference — shape and no-tile verification
+# ---------------------------------------------------------------------------
+
+def test_v4_model_input_shape():
+    """normalize_sequence_v4 produces exactly (30, 252) which becomes
+    (1, 30, 252) after adding batch dimension.  This is the exact shape
+    the V4 Keras model expects.
+    """
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    features = normalize_sequence_v4(left, right)
+    assert features.shape == (30, 252)
+    # Adding batch dimension produces (1, 30, 252)
+    batched = features[None, ...]
+    assert batched.shape == (1, 30, 252)
+
+
+def test_v4_no_tile_in_path():
+    """Verify that the V4 word inference path does NOT use np.tile.
+
+    The predict_word_v4 function should process real 30-frame sequences
+    without tiling a single frame to 30 repetitions.
+    """
+    import inspect
+    from app.ml.inference import predict_word_v4
+    source = inspect.getsource(predict_word_v4)
+    assert "np.tile" not in source
+
+
+def test_v4_features_are_not_duplicate_frames():
+    """Verify that V4 features are not simply 30 copies of the same frame.
+
+    If np.tile were used, all 30 frames of normalized landmarks would be
+    identical.  With real sequences, they should differ.
+    """
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    features = normalize_sequence_v4(left, right)
+    # Check that not all frames are identical (which would indicate tiling)
+    first_frame = features[0]
+    all_same = all(np.allclose(f, first_frame) for f in features)
+    assert not all_same, "V4 features appear to be duplicate frames (possible np.tile)"
+
+
+def test_v4_temporal_deltas_are_nonzero():
+    """Verify that temporal deltas are computed and not all zeros.
+
+    If the sequence were tiled from a single frame, all deltas would be zero.
+    """
+    left = np.random.rand(30, 21, 3).astype(np.float32)
+    right = np.random.rand(30, 21, 3).astype(np.float32)
+    features = normalize_sequence_v4(left, right)
+    # The delta blocks (indices 126:189 and 189:252) should have variation
+    left_delta_block = features[:, 126:189]
+    # At least some deltas should be non-zero
+    assert not np.allclose(left_delta_block, 0), "Left deltas are all zero"

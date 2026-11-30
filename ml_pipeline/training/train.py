@@ -74,6 +74,7 @@ def main():
                              "(official MS-ASL val split, no random split)")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     parser.add_argument("--out", type=Path,
                         default=Path("ml_pipeline/models/v1/word_model.keras"))
     args = parser.parse_args()
@@ -104,7 +105,7 @@ def main():
     class_weight_dict = {i: class_weights[i] for i in range(num_classes)}
 
     # Augment training data: jitter only (using augment_sequence and taking original and jittered)
-    rng = np.random.default_rng(seed=42)  # fixed seed for reproducibility
+    rng = np.random.default_rng(seed=args.seed)
     augmented = augment_sequence(X, rng)   # returns (3 * n, timesteps, feature_dim)
     n = X.shape[0]
     X_aug = augmented[:2 * n]   # take the first 2n samples: original and jittered

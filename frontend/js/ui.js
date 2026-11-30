@@ -3,6 +3,7 @@
  * and dataset pipeline status display.
  */
 import { $ } from "./state.js";
+import { PRESENTATION_WORDS } from './word_output.js';
 import { ASLEngine, GUIDE_GROUPS } from "./asl_engine.js";
 
 const dictPanel = $("dictPanel");
@@ -62,7 +63,8 @@ export async function openDict() {
     if (!dictData) {
         try {
             const res = await (await fetch("/api/dictionary")).json();
-            dictData = res.signs || [];
+            const allowed = new Set([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', ...PRESENTATION_WORDS]);
+            dictData = (res.signs || []).filter(s => allowed.has(s.label));
         } catch {
             dictData = [];
         }

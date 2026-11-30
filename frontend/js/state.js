@@ -9,6 +9,7 @@
  *   state.sentence = "HELLO";
  */
 import { ASLEngine } from "./asl_engine.js";
+import { createVoteState } from "./voting.js";
 
 // MediaPipe configuration
 export const WASM_URL =
@@ -33,8 +34,7 @@ export const state = {
     signMode: "LETTERS",
     engine: new ASLEngine("LETTERS"),
     seqBuf: [],
-    wordVotes: [],
-    wordCooldown: 0,
+    vote: createVoteState(),
     frameNo: 0,
     lastVideoTime: -1,
     frames: 0,

@@ -2,10 +2,14 @@
  * Translator � sentence building, commit logic, word prediction,
  * mode switching, and the main animation loop.
  */
-import { $, state, video } from "./state.js";
+import { $, state, video, emaMap, emaWorld } from "./state.js";
+import { validWordSequence } from './sequence_guard.js';
+import {holisticReady,processHolistic,resetHolistic} from './holistic_live.js';
 import { speak } from "./speech.js";
 import { detectHands, drawHands } from "./hand_tracking.js";
-import { connect, sendWordPrediction, disconnect } from "./websocket.js";
+import { connect, sendWordPrediction, disconnect, invalidatePendingWordResult } from "./websocket.js";
+import { voteWord, resetVoteState, shouldResetAfterHandLoss } from "./voting.js";
+import { commitWord as commitAcceptedWord, isPresentationWord } from "./word_output.js";
 
 export function updateSentenceUI() {
   const box = $("sentenceBox");
@@ -14,6 +18,7 @@ export function updateSentenceUI() {
 }
 
 export function commit(label) {
+  document.dispatchEvent(new CustomEvent('signlang:commit', {detail:{label,source:'gesture'}}));
   if (label === "THUMBS UP" || label === "I LOVE YOU") {
     state.sentence += ` [${label}] `;
   } else if (label.length > 1) {
@@ -28,25 +33,18 @@ export function commit(label) {
 }
 
 export function commitWord(word) {
-  state.sentence = state.sentence.trimEnd();
-  state.sentence += (state.sentence && !state.sentence.endsWith(" ")
-      ? " " : "") + word + " ";
-  updateSentenceUI();
-  speak(word);
+  if (!isPresentationWord(word)) return;
+  document.dispatchEvent(new CustomEvent('signlang:commit', {detail:{label:word,source:'word'}}));
+  commitAcceptedWord(word, { state, updateSentenceUI, speak });
 }
 
 export function stabilizeWord(label) {
-  if (!label) return null;
-  if (state.wordCooldown > 0) { state.wordCooldown--; return null; }
-  state.wordVotes.push(label);
-  if (state.wordVotes.length > 5) state.wordVotes.shift();
-  if (state.wordVotes.length === 5) {
-    const counts = {};
-    for (const l of state.wordVotes) counts[l] = (counts[l] || 0) + 1;
-    const [best, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-    if (n >= 4) { state.wordVotes = []; return best; }
-  }
-  return null;
+  if (!isPresentationWord(label)) label = null;
+  // Delegate to the pure, unit-tested state machine in voting.js.
+  // Preserve its visible stable label as well as commit/cooldown behavior.
+  const result = voteWord(label, state.vote);
+  state.vote = result.state;
+  return result;
 }
 
 export async function predictWord(sequence) {
@@ -62,15 +60,17 @@ export async function predictWord(sequence) {
 }
 
 export function setMode(m) {
+  if(!['LETTERS','NUMBERS','WORDS'].includes(m))throw new Error('Unknown recognition mode');
+  resetHolistic();
   state.signMode = m;
-  state.engine.setMode(m);
+  state.engine.setMode(m==='WORDS'?'LETTERS':m);
   const btn = $("btnMode");
   btn.textContent = "MODE: " + m;
   btn.classList.toggle("num", m === "NUMBERS");
 }
 
 export function toggleMode() {
-  setMode(state.signMode === "LETTERS" ? "NUMBERS" : "LETTERS");
+  const modes=['LETTERS','NUMBERS','WORDS'];setMode(modes[(modes.indexOf(state.signMode)+1)%3]);
 }
 
 let wsInitialized = false;
@@ -79,6 +79,9 @@ const zeroHandFrame = () =>
 const leftSequence = [];
 const rightSequence = [];
 let wordBufferStarted = false;
+let wordHandsPresent = false;
+let wordPredictionCooldown = false;
+let wordPredictionTimeout = null;
 
 function appendWordFrame(hands) {
   const byHand = { Left: null, Right: null };
@@ -90,19 +93,53 @@ function appendWordFrame(hands) {
   if (rightSequence.length > 30) rightSequence.shift();
 }
 
-function clearWordBuffers() {
+function resetSequenceBuffers() {
+  // Reset only the per-prediction sequence-accumulation state for the next
+  // cycle.  Deliberately does NOT touch wordPredictionCooldown /
+  // wordPredictionTimeout so that the 2-second cooldown set in loop()
+  // survives across prediction responses and prevents rapid-fire sends.
   leftSequence.length = 0;
   rightSequence.length = 0;
   wordBufferStarted = false;
 }
 
+function clearWordBuffers() {
+  // Full reset: used on hand-loss / disconnect so stale votes cannot fire.
+  resetSequenceBuffers();
+  wordPredictionCooldown = false;
+  if (wordPredictionTimeout) {
+    clearTimeout(wordPredictionTimeout);
+    wordPredictionTimeout = null;
+  }
+  state.vote = resetVoteState();
+}
+
+export function resetValidationAttempt() {
+  resetHolistic();
+  invalidatePendingWordResult();
+  clearWordBuffers();
+  state.engine = new state.engine.constructor(state.signMode, state.engine.options);
+  emaMap.clear(); emaWorld.clear(); state.trail = [];
+}
+
+function isSequenceValid() {
+  return validWordSequence(leftSequence, rightSequence);
+}
+
 function handleWordResult(label, confidence) {
-  if (!label) return;
-  const committed = stabilizeWord(label);
+  // A prediction can arrive after its sampled hand has left the frame.
+  if (!wordHandsPresent || state.signMode !== 'WORDS') return;
+  document.dispatchEvent(new CustomEvent('signlang:word-result', {detail:{ts:performance.now(),label,confidence}}));
+  const { committed, displayed } = stabilizeWord(label);
   if (committed) commitWord(committed);
-  $("currentWord").textContent = label;
-  $("wordConfFill").style.width = Math.min(confidence * 100, 100) + "%";
-  $("wordConfText").textContent = Math.round(confidence * 100) + "%";
+  // Keep the displayed word aligned with the same temporal consensus used
+  // for sentence commits and speech. Raw per-window candidates stay hidden.
+  $("currentSign").textContent = displayed || "Sign not recognized";
+  $("currentSign").classList.toggle("status", !displayed);
+  $("confFill").style.width = Math.min(confidence * 100, 100) + "%";
+  $("confText").textContent = Math.round(confidence * 100) + "%";
+  // Reset accumulation while preserving the configured vote state and latch.
+  resetSequenceBuffers();
 }
 
 /**
@@ -123,15 +160,34 @@ export async function loop() {
     state.lastVideoTime = video.currentTime;
     const ts = performance.now();
     const hands = detectHands(ts);
+    if(holisticReady() && state.signMode==='WORDS')processHolistic(ts,hands||[],commitWord);
+    document.dispatchEvent(new CustomEvent('signlang:frame', {detail:{ts,
+      video_time:video.currentTime, width:video.videoWidth, height:video.videoHeight,
+      mode:state.signMode, hands:hands || []}}));
     if (hands && hands.length > 0) {
+      const returningHand = !wordHandsPresent;
+      wordHandsPresent = true;
+      if (returningHand) {
+        $("currentSign").textContent = "Sign not recognized";
+        $("currentSign").classList.add("status");
+        $("confFill").style.width = "0%";
+        $("confText").textContent = "0%";
+      }
       const out = state.engine.update(ts, hands);
       const liveByHand = {};
-      for (const l of out.live) liveByHand[l.handedness] = l;
+      // The skeleton annotation follows the same confirmed output as the main
+      // display; raw per-frame candidates must not flicker beside the wrist.
+      if (out.confirmed && out.dominant && state.signMode!=='WORDS') {
+        liveByHand[out.dominant.handedness]={label:out.confirmed};
+      }
       $("handsBadge").textContent = "HANDS " + hands.length;
       const dom = out.dominant;
-      $("currentSign").textContent = dom && dom.label ? dom.label : "--";
+      if (state.signMode !== 'WORDS') {
+      $("currentSign").textContent = out.confirmed || (dom && dom.label ? "Hold to confirm" : "Sign not recognized");
+      $("currentSign").classList.toggle("status", !(dom && dom.label));
       $("confFill").style.width = Math.min((dom ? dom.conf : 0) * 100, 100) + "%";
       $("confText").textContent = Math.round((dom ? dom.conf : 0) * 100) + "%";
+      }
       const st = out.motion.status || { kind: null, pct: 0 };
       let motionText = out.motion.shape || "idle";
       let motionActive = false;
@@ -142,7 +198,7 @@ export async function loop() {
         motionText = `lift ${Math.round(st.pct * 100)}%`;
         motionActive = true;
       } else if (out.stab.progress > 0.12) {
-        motionText = `hold ${Math.round(out.stab.progress * 100)}%`;
+        motionText = out.stab.progress === 1 ? 'Confirmed' : `Hold to confirm ${Math.round(out.stab.progress * 100)}%`;
         motionActive = out.stab.progress > 0.45;
       }
       $("motionText").textContent = motionText;
@@ -153,33 +209,46 @@ export async function loop() {
         if (state.trail.length > 26) state.trail.shift();
       }
       drawHands(hands, liveByHand);
-      for (const c of out.commits) commit(c);
-      if (state.cfg && state.cfg.word_mode === "MODEL") {
+      if(state.signMode!=='WORDS')for (const c of out.commits) commit(c);
+      if (state.signMode==='WORDS' && !holisticReady() && state.cfg && state.cfg.word_mode === "MODEL") {
         state.frameNo++;
         if (!wordBufferStarted) wordBufferStarted = true;
         appendWordFrame(hands);
-        if (leftSequence.length === 30 && state.frameNo % 4 === 0) {
+        if (leftSequence.length === 30 && !wordPredictionCooldown && isSequenceValid()) {
           if (!wsInitialized) initWebSocket();
-          sendWordPrediction({
+          const emitted = sendWordPrediction({
             left: leftSequence,
             right: rightSequence,
           });
-          // Note: We do not wait for the WebSocket response before continuing the loop.
-          // The WebSocket response will update the UI asynchronously.
-          // We also do not fall back to HTTP here because we are using WebSocket.
-          // However, if the WebSocket fails to connect or send, we might want to fall back.
-          // For simplicity, we rely on the WebSocket reconnection mechanism.
-          // If we want to fall back to HTTP when WebSocket is not available, we would need to check the connection status.
-          // Given the complexity, we will only use WebSocket once initialized, and if it fails, we will not get a response.
-          // To add a fallback, we could set a timeout and then use HTTP, but we skip for now.
+          // Arm the client-side window only on a real emit. If the socket is
+          // disconnected or a request is already in flight, sendWordPrediction
+          // drops the sequence and arming anyway would burn 2s of cadence on
+          // a prediction that was never sent.
+          if (emitted) {
+            document.dispatchEvent(new CustomEvent('signlang:word-window', {
+              detail:{ts,left:leftSequence,right:rightSequence}}));
+            wordPredictionCooldown = true;
+            wordPredictionTimeout = setTimeout(() => {
+              wordPredictionCooldown = false;
+              wordPredictionTimeout = null;
+            }, 2000);
+          }
         }
       }
     } else {
       state.trail = [];
-      if (state.cfg && state.cfg.word_mode === "MODEL" && wordBufferStarted) {
-        state.frameNo++;
-        appendWordFrame([]);
+      if (shouldResetAfterHandLoss(false, wordHandsPresent)) {
+        resetValidationAttempt();
+        $("currentSign").textContent = "Show your hand";
+        $("currentSign").classList.add("status");
+        $("confFill").style.width = "0%";
+        $("confText").textContent = "0%";
+        wordHandsPresent = false;
       }
+      $("currentSign").textContent = "Show your hand";
+      $("currentSign").classList.add("status");
+      $("confFill").style.width = "0%";
+      $("confText").textContent = "0%";
     }
     state.frames++;
     const now = performance.now();

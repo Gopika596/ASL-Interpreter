@@ -7,6 +7,9 @@
  * latency than per-frame HTTP polling.
  */
 
+import { state } from "./state.js";
+import { resetVoteState } from "./voting.js";
+
 const logger = console;
 
 // Socket.IO client
@@ -16,6 +19,12 @@ const WS_RECONNECT_MS = 5000;
 
 // Flag to avoid overlapping word prediction requests
 let wordPredictionPending = false;
+let predictionGeneration = 0;
+let pendingGeneration = 0;
+
+export function invalidatePendingWordResult() {
+  predictionGeneration++;
+}
 
 /**
  * Connect to the WebSocket endpoint.
@@ -43,6 +52,8 @@ export function connect(onWordResult, onFrameResult) {
 
   socket.on("disconnect", (reason) => {
     logger.log(`[ws] disconnected — ${reason}`);
+    wordPredictionPending = false;
+    state.vote = resetVoteState();
     if (!reconnectTimer) {
       reconnectTimer = setTimeout(() => connect(onWordResult, onFrameResult), WS_RECONNECT_MS);
     }
@@ -56,6 +67,7 @@ export function connect(onWordResult, onFrameResult) {
   // Handle word prediction response
   socket.on("prediction_word", (data) => {
     wordPredictionPending = false;
+    if (pendingGeneration !== predictionGeneration) return;
     if (onWordResult && data.label !== undefined) {
       onWordResult(data.label, data.confidence);
     }
@@ -68,9 +80,10 @@ export function connect(onWordResult, onFrameResult) {
     }
   });
 
-  // Handle errors
+  // Handle errors — reset pending flag so predictions are not blocked
   socket.on("error", (err) => {
     logger.error("[ws] socket error:", err);
+    wordPredictionPending = false;
   });
 }
 
@@ -87,14 +100,19 @@ export function sendLandmarks(landmarks) {
 /**
  * Send a two-hand 30-frame landmark sequence for V4 word prediction.
  * @param {{left: Array, right: Array}} sequences - each side is 30x21x3
+ * @returns {boolean} true if the sequence was actually emitted. Callers that
+ *   rate-limit must arm their timer on a real emit only, otherwise a dropped
+ *   send (disconnected or already-pending socket) burns the window silently.
  */
 export function sendWordPrediction(sequences) {
   // Avoid overlapping requests
   if (wordPredictionPending || !socket || !socket.connected) {
-    return;
+    return false;
   }
   wordPredictionPending = true;
+  pendingGeneration = predictionGeneration;
   socket.emit("predict_word_v4", sequences);
+  return true;
 }
 
 /**

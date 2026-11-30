@@ -1,0 +1,49 @@
+{
+  "protected_files_checked": 7434,
+  "modified_count": 0,
+  "missing_count": 0,
+  "added_unexpected_count": 0,
+  "modified": [],
+  "missing": [],
+  "added_unexpected": [],
+  "day4_trees": {
+    "ml_pipeline/models/exp_16": {
+      "files": 4,
+      "unchanged": true
+    },
+    "ml_pipeline/models/exp_24": {
+      "files": 27,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_16": {
+      "files": 586,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/exp_24": {
+      "files": 772,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/raw/northtexas_day4": {
+      "files": 13,
+      "unchanged": true
+    },
+    "ml_pipeline/datasets/processed/northtexas_day4": {
+      "files": 12,
+      "unchanged": true
+    },
+    "ml_pipeline/training/day4": {
+      "files": 20,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY3": {
+      "files": 1,
+      "unchanged": true
+    },
+    "docs/INTENSIVE_DAY4": {
+      "files": 1,
+      "unchanged": true
+    }
+  },
+  "all_day4_trees_unchanged": true,
+  "pass": true
+}

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {installValidation} from './validation.js';
+import {LiveCapture} from './live_capture.js';
+const nodes=new Map(),listeners={};
+const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',checked:false,addEventListener(){},replaceChildren(){}});return nodes.get(id);};
+globalThis.Option=class {constructor(label,value){this.value=value;}};
+globalThis.document={createElement:()=>({querySelector:selector=>node(selector.slice(1))}),querySelector:()=>({append(){}}),addEventListener:(name,fn)=>listeners[name]=fn};
+node('validationCategory').value='LETTERS';
+const capture=new LiveCapture();
+installValidation({setMode(){},reset(){},capture});
+node('validationCategory').value='WORDS';node('validationExpected').value='BOOK';node('validationSigner').value='demo1';
+node('validationDiagnostics').checked=true;
+node('validationStart').onclick();
+assert.equal(capture.active.label,'BOOK');assert.equal(capture.active.purpose,'diagnosis-only');assert.equal(capture.active.split,'validation');
+capture.add('frames',{hands:[]});capture.add('windows',{source:'holistic',frames:[]});capture.add('responses',{candidate:'BIRD'});
+listeners['signlang:commit']({detail:{source:'word',label:'BIRD'}});
+node('validationFinish').onclick();
+assert.match(node('validationStatus').textContent,/Diagnostics: 1 frames, 1 model windows, 1 responses/);
+node('validationDiagnostics').checked=false;node('validationStart').onclick();assert.equal(capture.active,null);
+console.log('Diagnostic checkbox starts consented validation capture; finish counts records; unchecked attempts do not capture.');
+

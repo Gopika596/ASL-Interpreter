@@ -28,6 +28,12 @@ WORD_LABELS_PATH = os.path.join(MODELS_DIR, "v3_24", "word_labels.json")
 WORD_MODEL_PATH_V4 = os.path.join(MODELS_DIR, "v4_24", "word_model.keras")
 WORD_LABELS_PATH_V4 = os.path.join(MODELS_DIR, "v4_24", "word_labels.json")
 
+# 100-class word model (final100)
+WORD_MODEL_PATH_FINAL100 = os.path.join(MODELS_DIR, "final100", "word_model.keras")
+WORD_LABELS_PATH_FINAL100 = os.path.join(MODELS_DIR, "final100", "word_labels.json")
+# Select which word model to use as the default (for load_word_model)
+WORD_MODEL_VERSION = os.environ.get("WORD_MODEL_VERSION", "final100")  # options: "v3_24", "v4_24", "final100"
+
 # MediaPipe hand-landmarker task (lives inside the app package for runtime use)
 APP_ML_DIR = os.path.join(BASE_DIR, "app", "ml")
 HAND_LANDMARKER_TASK = os.path.join(APP_ML_DIR, "hand_landmarker.task")
@@ -86,7 +92,10 @@ SEQ_SAMPLES_PER_WORD = 20    # default repetitions recorded per word
 # --------------------------------------------------------------------------- #
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "5000"))
+PRODUCTION = os.environ.get("PRODUCTION", "false").lower() == "true"
 DEBUG = os.environ.get("DEBUG", "false").lower() == "true"
+if PRODUCTION:
+    DEBUG = False
 
 # CORS
 CORS_ORIGINS = os.environ.get(

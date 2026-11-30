@@ -10,7 +10,7 @@ from app.core.config import (
     COOLDOWN_FRAMES,
     SMOOTH_WINDOW,
 )
-from app.ml.inference import predict_frame
+from app.ml.inference import predict_frame, predict_word
 from app.ml.predictor import GestureStabilizer, classify_rule
 from app.ml.preprocessing import normalize_landmarks
 from app.services.sentence_service import SentenceBuilder
@@ -47,9 +47,11 @@ class TranslationService:
             self._model, self._labels = load_static_model()
 
     def _ensure_word_model(self):
+        print("DEBUG: _ensure_word_model called")
         if self._word_model is None:
-            from app.ml.model_loader import load_word_model_v4
-            self._word_model, self._word_labels = load_word_model_v4()
+            from app.ml.model_loader import load_word_model
+            self._word_model, self._word_labels = load_word_model()
+            print("DEBUG: TranslationService loaded word model, labels count:", len(self._word_labels) if self._word_labels else 0)
 
     @property
     def model_mode(self) -> str:
@@ -107,21 +109,20 @@ class TranslationService:
     # Sequence (dynamic word) translation                                 #
     # ------------------------------------------------------------------ #
     def predict_word(self, sequence: list) -> dict | None:
-        """Classify a V4 two-hand sequence as a dynamic word.
+        """Classify a landmark sequence as a dynamic word.
 
         Returns ``None`` if no word model is available.
         """
         self._ensure_word_model()
         if self._word_model is None:
             return None
-        from app.ml.inference import predict_word_v4
-        left, right = sequence
-        label, conf, word_mode = predict_word_v4(
-            left, right, model=self._word_model, labels=self._word_labels
+        # sequence is a list of frames, each frame is a list of 21 [x,y,z] points
+        label, conf, word_mode = predict_word(
+            sequence, model=self._word_model, labels=self._word_labels
         )
         return {
             "label": label,
-            "confidence": round(conf, 4),
+            "confidence": round(conf, 4) if conf is not None else 0.0,
             "model_mode": word_mode,
             "words": self._word_labels or [],
         }

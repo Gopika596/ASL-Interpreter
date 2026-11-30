@@ -1,0 +1,752 @@
+{
+  "dataset": "MS-ASL",
+  "vocabulary_size": 100,
+  "sequence_length": 30,
+  "vocabulary": [
+    {
+      "label": 0,
+      "gloss": "hello",
+      "directory": "HELLO"
+    },
+    {
+      "label": 1,
+      "gloss": "nice",
+      "directory": "NICE"
+    },
+    {
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER"
+    },
+    {
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT"
+    },
+    {
+      "label": 4,
+      "gloss": "no",
+      "directory": "NO"
+    },
+    {
+      "label": 5,
+      "gloss": "happy",
+      "directory": "HAPPY"
+    },
+    {
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE"
+    },
+    {
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE"
+    },
+    {
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT"
+    },
+    {
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF"
+    },
+    {
+      "label": 10,
+      "gloss": "school",
+      "directory": "SCHOOL"
+    },
+    {
+      "label": 11,
+      "gloss": "sister",
+      "directory": "SISTER"
+    },
+    {
+      "label": 12,
+      "gloss": "finish",
+      "directory": "FINISH"
+    },
+    {
+      "label": 13,
+      "gloss": "white",
+      "directory": "WHITE"
+    },
+    {
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD"
+    },
+    {
+      "label": 15,
+      "gloss": "what",
+      "directory": "WHAT"
+    },
+    {
+      "label": 16,
+      "gloss": "tired",
+      "directory": "TIRED"
+    },
+    {
+      "label": 17,
+      "gloss": "friend",
+      "directory": "FRIEND"
+    },
+    {
+      "label": 18,
+      "gloss": "sit",
+      "directory": "SIT"
+    },
+    {
+      "label": 19,
+      "gloss": "mother",
+      "directory": "MOTHER"
+    },
+    {
+      "label": 20,
+      "gloss": "yes",
+      "directory": "YES"
+    },
+    {
+      "label": 21,
+      "gloss": "student",
+      "directory": "STUDENT"
+    },
+    {
+      "label": 22,
+      "gloss": "learn",
+      "directory": "LEARN"
+    },
+    {
+      "label": 23,
+      "gloss": "spring",
+      "directory": "SPRING"
+    },
+    {
+      "label": 24,
+      "gloss": "good",
+      "directory": "GOOD"
+    },
+    {
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH"
+    },
+    {
+      "label": 26,
+      "gloss": "again",
+      "directory": "AGAIN"
+    },
+    {
+      "label": 27,
+      "gloss": "sad",
+      "directory": "SAD"
+    },
+    {
+      "label": 28,
+      "gloss": "table",
+      "directory": "TABLE"
+    },
+    {
+      "label": 29,
+      "gloss": "need",
+      "directory": "NEED"
+    },
+    {
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE"
+    },
+    {
+      "label": 31,
+      "gloss": "father",
+      "directory": "FATHER"
+    },
+    {
+      "label": 32,
+      "gloss": "milk",
+      "directory": "MILK"
+    },
+    {
+      "label": 33,
+      "gloss": "cousin",
+      "directory": "COUSIN"
+    },
+    {
+      "label": 34,
+      "gloss": "brother",
+      "directory": "BROTHER"
+    },
+    {
+      "label": 35,
+      "gloss": "paper",
+      "directory": "PAPER"
+    },
+    {
+      "label": 36,
+      "gloss": "forget",
+      "directory": "FORGET"
+    },
+    {
+      "label": 37,
+      "gloss": "nothing",
+      "directory": "NOTHING"
+    },
+    {
+      "label": 38,
+      "gloss": "book",
+      "directory": "BOOK"
+    },
+    {
+      "label": 39,
+      "gloss": "girl",
+      "directory": "GIRL"
+    },
+    {
+      "label": 40,
+      "gloss": "fine",
+      "directory": "FINE"
+    },
+    {
+      "label": 41,
+      "gloss": "black",
+      "directory": "BLACK"
+    },
+    {
+      "label": 42,
+      "gloss": "boy",
+      "directory": "BOY"
+    },
+    {
+      "label": 43,
+      "gloss": "lost",
+      "directory": "LOST"
+    },
+    {
+      "label": 44,
+      "gloss": "family",
+      "directory": "FAMILY"
+    },
+    {
+      "label": 45,
+      "gloss": "hearing",
+      "directory": "HEARING"
+    },
+    {
+      "label": 46,
+      "gloss": "bored",
+      "directory": "BORED"
+    },
+    {
+      "label": 47,
+      "gloss": "please",
+      "directory": "PLEASE"
+    },
+    {
+      "label": 48,
+      "gloss": "water",
+      "directory": "WATER"
+    },
+    {
+      "label": 49,
+      "gloss": "computer",
+      "directory": "COMPUTER"
+    },
+    {
+      "label": 50,
+      "gloss": "help",
+      "directory": "HELP"
+    },
+    {
+      "label": 51,
+      "gloss": "doctor",
+      "directory": "DOCTOR"
+    },
+    {
+      "label": 52,
+      "gloss": "yellow",
+      "directory": "YELLOW"
+    },
+    {
+      "label": 53,
+      "gloss": "write",
+      "directory": "WRITE"
+    },
+    {
+      "label": 54,
+      "gloss": "hungry",
+      "directory": "HUNGRY"
+    },
+    {
+      "label": 55,
+      "gloss": "but",
+      "directory": "BUT"
+    },
+    {
+      "label": 56,
+      "gloss": "drink",
+      "directory": "DRINK"
+    },
+    {
+      "label": 57,
+      "gloss": "bathroom",
+      "directory": "BATHROOM"
+    },
+    {
+      "label": 58,
+      "gloss": "man",
+      "directory": "MAN"
+    },
+    {
+      "label": 59,
+      "gloss": "how",
+      "directory": "HOW"
+    },
+    {
+      "label": 60,
+      "gloss": "understand",
+      "directory": "UNDERSTAND"
+    },
+    {
+      "label": 61,
+      "gloss": "red",
+      "directory": "RED"
+    },
+    {
+      "label": 62,
+      "gloss": "beautiful",
+      "directory": "BEAUTIFUL"
+    },
+    {
+      "label": 63,
+      "gloss": "sick",
+      "directory": "SICK"
+    },
+    {
+      "label": 64,
+      "gloss": "blue",
+      "directory": "BLUE"
+    },
+    {
+      "label": 65,
+      "gloss": "green",
+      "directory": "GREEN"
+    },
+    {
+      "label": 66,
+      "gloss": "english",
+      "directory": "ENGLISH"
+    },
+    {
+      "label": 67,
+      "gloss": "name",
+      "directory": "NAME"
+    },
+    {
+      "label": 68,
+      "gloss": "you",
+      "directory": "YOU"
+    },
+    {
+      "label": 69,
+      "gloss": "who",
+      "directory": "WHO"
+    },
+    {
+      "label": 70,
+      "gloss": "same",
+      "directory": "SAME"
+    },
+    {
+      "label": 71,
+      "gloss": "nurse",
+      "directory": "NURSE"
+    },
+    {
+      "label": 72,
+      "gloss": "day",
+      "directory": "DAY"
+    },
+    {
+      "label": 73,
+      "gloss": "now",
+      "directory": "NOW"
+    },
+    {
+      "label": 74,
+      "gloss": "brown",
+      "directory": "BROWN"
+    },
+    {
+      "label": 75,
+      "gloss": "thanks",
+      "directory": "THANKS"
+    },
+    {
+      "label": 76,
+      "gloss": "hurt",
+      "directory": "HURT"
+    },
+    {
+      "label": 77,
+      "gloss": "here",
+      "directory": "HERE"
+    },
+    {
+      "label": 78,
+      "gloss": "grandmother",
+      "directory": "GRANDMOTHER"
+    },
+    {
+      "label": 79,
+      "gloss": "pencil",
+      "directory": "PENCIL"
+    },
+    {
+      "label": 80,
+      "gloss": "walk",
+      "directory": "WALK"
+    },
+    {
+      "label": 81,
+      "gloss": "bad",
+      "directory": "BAD"
+    },
+    {
+      "label": 82,
+      "gloss": "read",
+      "directory": "READ"
+    },
+    {
+      "label": 83,
+      "gloss": "when",
+      "directory": "WHEN"
+    },
+    {
+      "label": 84,
+      "gloss": "dance",
+      "directory": "DANCE"
+    },
+    {
+      "label": 85,
+      "gloss": "play",
+      "directory": "PLAY"
+    },
+    {
+      "label": 86,
+      "gloss": "sign",
+      "directory": "SIGN"
+    },
+    {
+      "label": 87,
+      "gloss": "go",
+      "directory": "GO"
+    },
+    {
+      "label": 88,
+      "gloss": "big",
+      "directory": "BIG"
+    },
+    {
+      "label": 89,
+      "gloss": "sorry",
+      "directory": "SORRY"
+    },
+    {
+      "label": 90,
+      "gloss": "work",
+      "directory": "WORK"
+    },
+    {
+      "label": 91,
+      "gloss": "draw",
+      "directory": "DRAW"
+    },
+    {
+      "label": 92,
+      "gloss": "grandfather",
+      "directory": "GRANDFATHER"
+    },
+    {
+      "label": 93,
+      "gloss": "woman",
+      "directory": "WOMAN"
+    },
+    {
+      "label": 94,
+      "gloss": "right",
+      "directory": "RIGHT"
+    },
+    {
+      "label": 95,
+      "gloss": "france",
+      "directory": "FRANCE"
+    },
+    {
+      "label": 96,
+      "gloss": "pink",
+      "directory": "PINK"
+    },
+    {
+      "label": 97,
+      "gloss": "know",
+      "directory": "KNOW"
+    },
+    {
+      "label": 98,
+      "gloss": "live",
+      "directory": "LIVE"
+    },
+    {
+      "label": 99,
+      "gloss": "night",
+      "directory": "NIGHT"
+    }
+  ],
+  "records": [
+    {
+      "id": "train_000478_c030",
+      "split": "train",
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 79.312,
+      "end_time": 81.748,
+      "signer_id": 400,
+      "source_index": 478
+    },
+    {
+      "id": "train_000479_c030",
+      "split": "train",
+      "label": 30,
+      "gloss": "where",
+      "directory": "WHERE",
+      "url": "https://www.youtube.com/watch?v=PpeviLqqBtk",
+      "start_time": 82.683,
+      "end_time": 87.521,
+      "signer_id": 400,
+      "source_index": 479
+    },
+    {
+      "id": "train_000499_c003",
+      "split": "train",
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT",
+      "url": "https://www.youtube.com/watch?v=DGFSZB6BLLc",
+      "start_time": 0.0,
+      "end_time": 2.48,
+      "signer_id": 152,
+      "source_index": 499
+    },
+    {
+      "id": "train_000501_c009",
+      "split": "train",
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF",
+      "url": "https://www.youtube.com/watch?v=Cgh1DXAQBuI",
+      "start_time": 30.998,
+      "end_time": 34.568,
+      "signer_id": 30,
+      "source_index": 501
+    },
+    {
+      "id": "train_000697_c009",
+      "split": "train",
+      "label": 9,
+      "gloss": "deaf",
+      "directory": "DEAF",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 330.964,
+      "end_time": 337.17,
+      "signer_id": 43,
+      "source_index": 697
+    },
+    {
+      "id": "train_000712_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 394.294,
+      "end_time": 396.263,
+      "signer_id": 43,
+      "source_index": 712
+    },
+    {
+      "id": "train_000713_c008",
+      "split": "train",
+      "label": 8,
+      "gloss": "want",
+      "directory": "WANT",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 397.297,
+      "end_time": 400.333,
+      "signer_id": 43,
+      "source_index": 713
+    },
+    {
+      "id": "train_000753_c006",
+      "split": "train",
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 707.807,
+      "end_time": 709.208,
+      "signer_id": 43,
+      "source_index": 753
+    },
+    {
+      "id": "train_000754_c006",
+      "split": "train",
+      "label": 6,
+      "gloss": "like",
+      "directory": "LIKE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 709.342,
+      "end_time": 710.343,
+      "signer_id": 43,
+      "source_index": 754
+    },
+    {
+      "id": "train_000776_c007",
+      "split": "train",
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 838.705,
+      "end_time": 839.706,
+      "signer_id": 43,
+      "source_index": 776
+    },
+    {
+      "id": "train_000777_c007",
+      "split": "train",
+      "label": 7,
+      "gloss": "orange",
+      "directory": "ORANGE",
+      "url": "https://www.youtube.com/watch?v=7YYB3BEoksc",
+      "start_time": 839.772,
+      "end_time": 846.012,
+      "signer_id": 43,
+      "source_index": 777
+    },
+    {
+      "id": "train_000909_c032",
+      "split": "train",
+      "label": 32,
+      "gloss": "milk",
+      "directory": "MILK",
+      "url": "https://www.youtube.com/watch?v=shPBfkIYYpU",
+      "start_time": 876.943,
+      "end_time": 879.746,
+      "signer_id": 46,
+      "source_index": 909
+    },
+    {
+      "id": "train_000910_c032",
+      "split": "train",
+      "label": 32,
+      "gloss": "milk",
+      "directory": "MILK",
+      "url": "https://www.youtube.com/watch?v=shPBfkIYYpU",
+      "start_time": 880.38,
+      "end_time": 883.049,
+      "signer_id": 46,
+      "source_index": 910
+    },
+    {
+      "id": "train_001049_c003",
+      "split": "train",
+      "label": 3,
+      "gloss": "eat",
+      "directory": "EAT",
+      "url": "https://www.youtube.com/watch?v=mC0lNJ6iz-s",
+      "start_time": 1051.717,
+      "end_time": 1053.386,
+      "signer_id": 32,
+      "source_index": 1049
+    },
+    {
+      "id": "train_001205_c002",
+      "split": "train",
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER",
+      "url": "https://www.youtube.com/watch?v=cqyB9f32GuI",
+      "start_time": 0.0,
+      "end_time": 7.985,
+      "signer_id": 2,
+      "source_index": 1205
+    },
+    {
+      "id": "train_001225_c014",
+      "split": "train",
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD",
+      "url": "https://www.youtube.com/watch?v=Bibgy-yjgYE",
+      "start_time": 0.0,
+      "end_time": 2.32,
+      "signer_id": 0,
+      "source_index": 1225
+    },
+    {
+      "id": "train_001241_c002",
+      "split": "train",
+      "label": 2,
+      "gloss": "teacher",
+      "directory": "TEACHER",
+      "url": "www.youtube.com/watch?v=_NqL43yWhUk",
+      "start_time": 0.0,
+      "end_time": 3.48,
+      "signer_id": 93,
+      "source_index": 1241
+    },
+    {
+      "id": "train_001324_c014",
+      "split": "train",
+      "label": 14,
+      "gloss": "bird",
+      "directory": "BIRD",
+      "url": "https://www.youtube.com/watch?v=Qd1x1kUwhpQ",
+      "start_time": 328.6,
+      "end_time": 331.0,
+      "signer_id": 12,
+      "source_index": 1324
+    },
+    {
+      "id": "train_001455_c025",
+      "split": "train",
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH",
+      "url": "https://www.youtube.com/watch?v=73icFhednQU",
+      "start_time": 227.133,
+      "end_time": 230.233,
+      "signer_id": 74,
+      "source_index": 1455
+    },
+    {
+      "id": "train_001582_c025",
+      "split": "train",
+      "label": 25,
+      "gloss": "fish",
+      "directory": "FISH",
+      "url": "https://www.youtube.com/watch?v=xCQmc-1g9fM",
+      "start_time": 0.0,
+      "end_time": 2.603,
+      "signer_id": 0,
+      "source_index": 1582
+    }
+  ],
+  "split_counts": {
+    "train": 20
+  }
+}
