@@ -66,10 +66,6 @@ def duration_tolerance(requested):
     return max(DURATION_TOL_ABS, DURATION_TOL_REL * abs(requested))
 
 
-def duration_tolerance(requested):
-    return max(DURATION_TOL_ABS, DURATION_TOL_REL * abs(requested))
-
-
 @dataclass
 class Verdict:
     exists: bool = False
@@ -400,7 +396,8 @@ def write_log(events):
 
 
 def main():
-    parser = __import__("argparse").ArgumentParser(description=__doc__.splitlines()[0])
+    parser = __import__("argparse").ArgumentParser(
+        description=(__doc__ or "Day 1 recovery").splitlines()[0])
     parser.add_argument("--execute", action="store_true",
                         help="actually download and cut (default is dry run)")
     parser.add_argument("--dry-run", action="store_true", default=False,
